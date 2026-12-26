@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand & Accent (Dark) -->
+    <color name="nf_primary">#8FA8FF</color>
+    <color name="nf_on_primary">#11225F</color>
+    <color name="nf_primary_container">#243987</color>
+    <color name="nf_on_primary_container">#DCE4FF</color>
+
+    <color name="nf_secondary">#B3C2DB</color>
+    <color name="nf_on_secondary">#1D2A3F</color>
+    <color name="nf_secondary_container">#2A3345</color>
+    <color name="nf_on_secondary_container">#DCE5F5</color>
+
+    <color name="nf_tertiary">#BBA4FF</color>
+    <color name="nf_on_tertiary">#260E6B</color>
+    <color name="nf_tertiary_container">#3C2778</color>
+    <color name="nf_on_tertiary_container">#ECE4FF</color>
+
+    <!-- Surfaces & Text (Dark) -->
+    <color name="nf_background">#0F1218</color>
+    <color name="nf_on_background">#E8ECF4</color>
+    <color name="nf_surface">#181C25</color>
+    <color name="nf_on_surface">#E8ECF4</color>
+    <color name="nf_surface_variant">#222734</color>
+    <color name="nf_on_surface_variant">#A3ABC0</color>
+    <color name="nf_outline">#7D869B</color>
+    <color name="nf_outline_variant">#2E3444</color>
+    <color name="nf_card_stroke">#282E3D</color>
+
+    <!-- Status / Error (Dark) -->
+    <color name="nf_error">#FF8787</color>
+    <color name="nf_on_error">#5C1010</color>
+    <color name="nf_error_container">#4F1B1B</color>
+    <color name="nf_on_error_container">#FFD8D8</color>
+
+    <!-- Chat Bubbles (Dark) -->
+    <color name="nf_bubble_sent">#2B46A3</color>
+    <color name="nf_bubble_sent_text">#F2F5FF</color>
+    <color name="nf_bubble_sent_meta">#B8C7F6</color>
+    <color name="nf_bubble_received">#1F2430</color>
+    <color name="nf_bubble_received_text">#E8ECF4</color>
+    <color name="nf_bubble_received_meta">#8F97AC</color>
+    <color name="nf_bubble_received_stroke">#2F3545</color>
+
+    <!-- Priority Badges (Dark) -->
+    <color name="nf_priority_1_fg">#B3BBCB</color>
+    <color name="nf_priority_1_bg">#282D3B</color>
+    <color name="nf_priority_2_fg">#67E8F9</color>
+    <color name="nf_priority_2_bg">#16363F</color>
+    <color name="nf_priority_3_fg">#A3B8FF</color>
+    <color name="nf_priority_3_bg">#202D5E</color>
+    <color name="nf_priority_4_fg">#FDBA74</color>
+    <color name="nf_priority_4_bg">#422B14</color>
+    <color name="nf_priority_5_fg">#FFA3A3</color>
+    <color name="nf_priority_5_bg">#491C1C</color>
+
+    <!-- Misc -->
+    <color name="nf_avatar_bg">#252B3B</color>
+    <color name="nf_status_bar">#0F1218</color>
+    <color name="nf_nav_bar">#0F1218</color>
+    <color name="nf_toolbar_bg">#181C25</color>
+</resources>

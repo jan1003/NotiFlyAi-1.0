@@ -1,65 +1,96 @@
 plugins {
     id("com.android.application")
-    id("com.google.gms.google-services")  // для Firebase
+    id("org.jetbrains.kotlin.android") version "1.8.22"
+    id("org.jetbrains.kotlin.kapt")
+    id("com.google.gms.google-services")
 }
 
 android {
-    namespace = "com.example.notifly"  // Исправлено!
+    namespace = "com.example.notifly"
     compileSdk = 34
-
     defaultConfig {
-        applicationId = "com.example.notifly"  // Исправлено!
+        applicationId = "com.example.notifly"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
     }
+
     buildFeatures {
         viewBinding = true
     }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
 }
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
 configurations.all {
     resolutionStrategy {
         eachDependency {
-            if ((requested.group == "org.jetbrains.kotlin") && (requested.name.startsWith("kotlin-stdlib"))) {
+            if ((requested.group == "org.jetbrains.kotlin") && requested.name.startsWith("kotlin-stdlib")) {
                 useVersion("1.8.22")
             }
         }
     }
 }
 
+
 dependencies {
-    // AndroidX + UI
+   // implementation("com.github.react-native-webrtc:react-native-webrtc:106.1.2")
+
+
+
+    // AndroidX и UI
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("androidx.recyclerview:recyclerview:1.3.1")
+    implementation("androidx.activity:activity-ktx:1.8.0")
 
     // Material Design
     implementation("com.google.android.material:material:1.9.0")
 
-    // Firebase (используем BOM)
+    // Glide + kapt
+    implementation("com.github.bumptech.glide:glide:4.15.1")
+    kapt("com.github.bumptech.glide:compiler:4.15.1")
+
+    // ExifInterface для корректного поворота и сжатия фото
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
+
+    // CameraX для записи видеокружков
+    val cameraxVersion = "1.3.4"
+    implementation("androidx.camera:camera-core:$cameraxVersion")
+    implementation("androidx.camera:camera-camera2:$cameraxVersion")
+    implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
+    implementation("androidx.camera:camera-video:$cameraxVersion")
+    implementation("androidx.camera:camera-view:$cameraxVersion")
+
+    // WebRTC для аудио/видеозвонков (бесплатный Apache 2.0, STUN без платного TURN)
+    implementation("io.getstream:stream-webrtc-android:1.1.3")
+
+    // Firebase BOM
+    implementation("com.google.firebase:firebase-storage-ktx")
     implementation(platform("com.google.firebase:firebase-bom:32.1.0"))
     implementation("com.google.firebase:firebase-auth-ktx")
     implementation("com.google.firebase:firebase-firestore-ktx")
     implementation("com.google.firebase:firebase-messaging-ktx")
 
-    // OkHttp для работы с OpenAI API
+    // OkHttp для OpenAI API
     implementation("com.squareup.okhttp3:okhttp:4.10.0")
 
-    // Activity API (для совместимости с новыми SDK)
-    implementation("androidx.activity:activity-ktx:1.8.0")
-
-    // Constraints для устранения конфликтов версий
-//    constraints {
-//        implementation("androidx.core:core-ktx") {
-//            version {
-//                strictly("1.12.0")
-//            }
-//        }
-//        implementation("org.jetbrains.kotlin:kotlin-stdlib") {
-//            version {
-//                strictly("1.8.22")
-//            }
-//        }
-    }
+    // Тестирование
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+}

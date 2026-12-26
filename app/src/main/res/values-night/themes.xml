@@ -1,7 +1,43 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.NotiFlyAi" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/nf_primary</item>
+        <item name="colorOnPrimary">@color/nf_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nf_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nf_on_primary_container</item>
+
+        <item name="colorSecondary">@color/nf_secondary</item>
+        <item name="colorOnSecondary">@color/nf_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nf_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nf_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/nf_tertiary</item>
+        <item name="colorOnTertiary">@color/nf_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/nf_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/nf_on_tertiary_container</item>
+
+        <item name="colorError">@color/nf_error</item>
+        <item name="colorOnError">@color/nf_on_error</item>
+        <item name="colorErrorContainer">@color/nf_error_container</item>
+        <item name="colorOnErrorContainer">@color/nf_on_error_container</item>
+
+        <item name="android:colorBackground">@color/nf_background</item>
+        <item name="colorOnBackground">@color/nf_on_background</item>
+        <item name="colorSurface">@color/nf_surface</item>
+        <item name="colorOnSurface">@color/nf_on_surface</item>
+        <item name="colorSurfaceVariant">@color/nf_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/nf_on_surface_variant</item>
+        <item name="colorOutline">@color/nf_outline</item>
+        <item name="colorOutlineVariant">@color/nf_outline_variant</item>
+
+        <item name="android:windowBackground">@color/nf_background</item>
+        <item name="android:statusBarColor">@color/nf_status_bar</item>
+        <item name="android:navigationBarColor">@color/nf_nav_bar</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+
+        <item name="materialButtonStyle">@style/Widget.NotiFly.Button</item>
+        <item name="textInputStyle">@style/Widget.NotiFly.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.NotiFly.Card</item>
+        <item name="toolbarStyle">@style/Widget.NotiFly.Toolbar</item>
     </style>
 </resources>

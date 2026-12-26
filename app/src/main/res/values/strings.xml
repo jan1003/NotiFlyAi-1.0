@@ -1,3 +1,207 @@
 <resources>
-    <string name="app_name">NotiFlyAi</string>
+    <string name="app_name">NotiFly</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_continue">Продолжить</string>
+    <string name="action_retry">Повторить</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_send">Отправить</string>
+    <string name="action_back">Назад</string>
+    <string name="action_close">Закрыть</string>
+    <string name="default_user_name">Пользователь</string>
+
+    <!-- Login -->
+    <string name="login_title">С возвращением</string>
+    <string name="login_subtitle">Войдите, чтобы продолжить общение и умные уведомления</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Пароль</string>
+    <string name="action_login">Войти</string>
+    <string name="action_forgot_password">Забыли пароль?</string>
+    <string name="login_no_account">Нет аккаунта? </string>
+    <string name="login_register_cta">Зарегистрироваться</string>
+    <string name="error_fill_all_fields">Заполните все поля</string>
+    <string name="error_invalid_email">Введите корректный email</string>
+    <string name="error_short_password">Пароль должен содержать минимум 6 символов</string>
+    <string name="error_empty_name">Введите имя</string>
+    <string name="login_success">Успешный вход</string>
+    <string name="login_error_prefix">Ошибка входа: %1$s</string>
+    <string name="reset_password_title">Сброс пароля</string>
+    <string name="reset_password_message">Отправим ссылку для восстановления на указанный email.</string>
+    <string name="reset_password_sent">Письмо для сброса пароля отправлено</string>
+    <string name="reset_password_error">Не удалось отправить письмо: %1$s</string>
+    <string name="action_reset_send">Отправить</string>
+
+    <!-- Register -->
+    <string name="register_title">Создать аккаунт</string>
+    <string name="register_subtitle">Присоединяйтесь к NotiFly — чаты и напоминания с ИИ</string>
+    <string name="hint_name">Имя пользователя</string>
+    <string name="action_register">Зарегистрироваться</string>
+    <string name="register_has_account">Уже есть аккаунт? </string>
+    <string name="register_login_cta">Войти</string>
+    <string name="register_success_verified">Аккаунт создан! Письмо для подтверждения отправлено на %1$s</string>
+    <string name="register_success_no_email">Аккаунт создан, но письмо подтверждения не отправилось</string>
+    <string name="register_error_prefix">Ошибка регистрации: %1$s</string>
+    <string name="register_profile_error">Аккаунт создан, но не удалось сохранить профиль: %1$s</string>
+
+    <!-- Users -->
+    <string name="users_title">Чаты</string>
+    <string name="users_new_chat">Новый чат</string>
+    <string name="users_settings">Настройки</string>
+    <string name="users_empty_title">Пока нет контактов</string>
+    <string name="users_empty_subtitle">Нажмите «Новый чат», чтобы найти собеседника по email</string>
+    <string name="users_error_title">Не удалось загрузить список</string>
+    <string name="users_loading">Загрузка контактов…</string>
+    <string name="users_priority_format">Приоритет %1$d · %2$s</string>
+    <string name="users_priority_short">P%1$d</string>
+    <string name="dialog_new_chat_title">Начать новый чат</string>
+    <string name="dialog_new_chat_hint">example@mail.com</string>
+    <string name="dialog_new_chat_action">Найти</string>
+    <string name="error_empty_email">Email не может быть пустым</string>
+    <string name="error_user_not_found">Пользователь с таким email не найден</string>
+    <string name="error_self_chat">Нельзя начать чат с самим собой</string>
+    <string name="error_search_prefix">Ошибка поиска: %1$s</string>
+    <string name="error_load_prefix">Ошибка загрузки: %1$s</string>
+    <string name="dialog_priority_title">Приоритет для %1$s</string>
+    <string name="dialog_priority_subtitle">Определяет важность уведомлений в режиме занятости (1 — низкий, 5 — критичный)</string>
+    <string name="priority_label_1">Низкий</string>
+    <string name="priority_label_2">Ниже среднего</string>
+    <string name="priority_label_3">Обычный</string>
+    <string name="priority_label_4">Высокий</string>
+    <string name="priority_label_5">Критичный</string>
+    <string name="priority_saved">Приоритет сохранён</string>
+
+    <!-- Chat -->
+    <string name="chat_message_hint">Сообщение…</string>
+    <string name="chat_ai_reply">ИИ-ответ</string>
+    <string name="chat_ai_reply_title">Улучшить ответ с помощью ИИ</string>
+    <string name="chat_ai_reply_hint">Короткий черновик…</string>
+    <string name="chat_ai_generate">Сформировать</string>
+    <string name="chat_ai_generating">ИИ формирует вежливый ответ…</string>
+    <string name="chat_ai_preview_title">Готовый ответ</string>
+    <string name="chat_ai_use_in_field">Вставить в поле</string>
+    <string name="chat_ai_send_now">Отправить</string>
+    <string name="chat_ai_error">Не удалось получить ответ от ИИ. Попробуйте позже.</string>
+    <string name="chat_empty_title">Начните диалог</string>
+    <string name="chat_empty_subtitle">Напишите первое сообщение или используйте ИИ-ответ</string>
+    <string name="chat_error_title">Ошибка загрузки сообщений</string>
+    <string name="chat_error_send">Ошибка отправки: %1$s</string>
+    <string name="chat_edited_label">изм.</string>
+    <string name="chat_edit_message_title">Редактировать сообщение</string>
+    <string name="chat_message_updated">Сообщение обновлено</string>
+    <string name="chat_reminder_created">Создано напоминание: %1$s</string>
+    <string name="chat_online_subtitle">Приоритет %1$d · %2$s</string>
+    <string name="chat_open_profile">Открыть профиль</string>
+    <string name="chat_empty_message">Введите текст сообщения</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Профиль</string>
+    <string name="profile_email_label">Электронная почта</string>
+    <string name="profile_priority_label">Приоритет уведомлений</string>
+    <string name="profile_change_priority">Изменить приоритет</string>
+    <string name="profile_open_chat">Написать сообщение</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_section_profile">Профиль</string>
+    <string name="settings_display_name_hint">Отображаемое имя</string>
+    <string name="settings_save_name">Сохранить имя</string>
+    <string name="settings_name_updated">Имя обновлено</string>
+    <string name="settings_name_error">Не удалось обновить имя: %1$s</string>
+    <string name="settings_avatar_updated">Аватар обновлён</string>
+    <string name="settings_avatar_error">Не удалось загрузить аватар: %1$s</string>
+    <string name="settings_avatar_hint">Нажмите, чтобы сменить фото</string>
+    <string name="settings_section_notifications">Уведомления</string>
+    <string name="settings_busy_mode">Режим занятости</string>
+    <string name="settings_busy_mode_desc">ИИ фильтрует входящие уведомления с учётом приоритета отправителя</string>
+    <string name="settings_busy_mode_on">Режим занятости включён</string>
+    <string name="settings_busy_mode_off">Режим занятости выключен</string>
+    <string name="settings_section_reminders">Напоминания</string>
+    <string name="settings_reminders_empty">Пока нет напоминаний</string>
+    <string name="settings_reminders_empty_desc">Напоминания создаются автоматически, когда вы договариваетесь о встрече в чате</string>
+    <string name="settings_reminder_edit_title">Редактировать напоминание</string>
+    <string name="settings_reminder_deleted">Напоминание удалено</string>
+    <string name="settings_reminder_updated">Напоминание обновлено</string>
+    <string name="settings_reminder_title_hint">Название встречи</string>
+    <string name="settings_sign_out">Выйти из аккаунта</string>
+    <string name="settings_sign_out_title">Выйти из аккаунта?</string>
+    <string name="settings_sign_out_message">Потребуется снова ввести email и пароль для входа.</string>
+    <string name="settings_notification_permission_denied">Разрешение на уведомления не выдано — напоминания могут не показываться</string>
+    <string name="settings_exact_alarm_note">Точные будильники недоступны, напоминание придёт примерно вовремя</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_messages">Сообщения</string>
+    <string name="notification_channel_reminders">Напоминания</string>
+    <string name="notification_reminder_title">Напоминание</string>
+    <string name="notification_default_sender">Новое сообщение</string>
+
+    <!-- Error generic -->
+    <string name="error_unknown">неизвестная ошибка</string>
+
+    <!-- Stage 1: Media attachments -->
+    <string name="attach_title">Прикрепить</string>
+    <string name="attach_camera_photo">Сделать фото</string>
+    <string name="attach_camera_video">Записать видео</string>
+    <string name="attach_gallery">Выбрать из галереи</string>
+    <string name="attach_video_note">Видеокружок</string>
+    <string name="attach_content_desc">Прикрепить файл</string>
+    <string name="media_preview_title">Отправка медиа</string>
+    <string name="media_caption_hint">Добавить подпись…</string>
+    <string name="media_compressing">Подготовка файла…</string>
+    <string name="media_too_large">Файл слишком большой (максимум %1$d МБ)</string>
+    <string name="media_prepare_error">Не удалось подготовить файл</string>
+    <string name="media_upload_failed">Ошибка загрузки — нажмите, чтобы повторить</string>
+    <string name="media_uploading_percent">Загрузка %1$d%%</string>
+    <string name="media_permission_camera">Нужно разрешение на камеру</string>
+    <string name="media_viewer_error">Не удалось открыть медиафайл</string>
+    <string name="media_photo_label">Фото</string>
+    <string name="media_video_label">Видео</string>
+    <string name="media_voice_label">Голосовое сообщение</string>
+    <string name="media_video_note_label">Видеокружок</string>
+    <string name="media_retry">Повторить</string>
+
+    <!-- Stage 2: Voice messages -->
+    <string name="voice_record_desc">Удерживайте для записи голоса</string>
+    <string name="voice_swipe_to_cancel">← Свайп для отмены</string>
+    <string name="voice_cancelled">Запись отменена</string>
+    <string name="voice_too_short">Удерживайте кнопку микрофона для записи</string>
+    <string name="voice_permission_mic">Нужно разрешение на микрофон</string>
+    <string name="voice_record_error">Не удалось начать запись</string>
+    <string name="voice_play_error">Не удалось воспроизвести голосовое</string>
+
+    <!-- Stage 3: Video notes -->
+    <string name="video_note_title">Видеокружок</string>
+    <string name="video_note_hint">До 60 секунд · фронтальная камера</string>
+    <string name="video_note_permissions">Нужны разрешения на камеру и микрофон</string>
+    <string name="video_note_error">Не удалось записать видеокружок</string>
+    <string name="video_note_too_short">Слишком короткий видеокружок</string>
+    <string name="video_note_stop">Остановить</string>
+    <string name="video_note_start">Начать запись</string>
+    <string name="video_note_timer_default">0:00 / 1:00</string>
+    <string name="video_note_timer_format">%1$s / 1:00</string>
+    <string name="record_swipe_hint">← Свайп отмена  ↑ Фиксация</string>
+    <string name="call_switch_camera">Переключить камеру</string>
+
+    <!-- Stage 4: Calls -->
+    <string name="call_audio_desc">Аудиозвонок</string>
+    <string name="call_video_desc">Видеозвонок</string>
+    <string name="call_incoming_audio">Входящий аудиовызов</string>
+    <string name="call_incoming_video">Входящий видеовызов</string>
+    <string name="call_accept">Принять</string>
+    <string name="call_decline">Отклонить</string>
+    <string name="call_hangup">Завершить</string>
+    <string name="call_calling">Вызов…</string>
+    <string name="call_connecting">Подключение…</string>
+    <string name="call_connected">На связи</string>
+    <string name="call_rejected">Вызов отклонён</string>
+    <string name="call_ended">Вызов завершён</string>
+    <string name="call_failed">Ошибка звонка</string>
+    <string name="call_permission_needed">Нужны разрешения для звонка</string>
+    <string name="call_mic_toggle">Микрофон</string>
+    <string name="call_cam_toggle">Камера</string>
+    <string name="call_switch_cam">Сменить камеру</string>
+    <string name="call_speaker">Громкая связь</string>
+    <string name="notification_channel_calls">Звонки</string>
 </resources>

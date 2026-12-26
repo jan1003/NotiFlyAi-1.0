@@ -1,52 +1,461 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/nf_background"
+    android:orientation="vertical">
 
-    <!-- Список сообщений -->
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarChat"
+        style="@style/Widget.NotiFly.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:contentInsetStartWithNavigation="0dp"
+        app:navigationContentDescription="@string/action_back"
+        app:navigationIcon="@drawable/ic_arrow_back">
 
-    <!-- Поле ввода текста -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvMessages"
-        android:layout_width="0dp"
+        <LinearLayout
+            android:id="@+id/layoutChatHeader"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackground"
+            android:contentDescription="@string/chat_open_profile"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="12dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivChatAvatar"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/avatar_circle_bg"
+                android:contentDescription="@string/profile_title"
+                android:scaleType="centerCrop"
+                android:src="@drawable/default_avatar"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.NotiFly.Circle" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvChatName"
+                    style="@style/TextAppearance.NotiFly.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tvChatSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/nf_on_surface_variant"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnAudioCall"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/call_audio_desc"
+                android:padding="9dp"
+                android:src="@drawable/ic_call"
+                app:tint="@color/nf_on_surface" />
+
+            <ImageButton
+                android:id="@+id/btnVideoCall"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/call_video_desc"
+                android:padding="9dp"
+                android:src="@drawable/ic_videocam"
+                app:tint="@color/nf_on_surface" />
+        </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/nf_outline_variant" />
+
+    <!-- Messages area -->
+    <FrameLayout
+        android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_margin="8dp"
-        app:layout_constraintBottom_toTopOf="@+id/etMessage"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0" />
+        android:layout_weight="1">
 
-    <EditText
-        android:id="@+id/etMessage"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="Сообщение..."
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toLeftOf="@+id/btnSend"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_margin="8dp"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMessages"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp" />
 
-    <!-- Кнопка "Отправить" -->
-    <Button
-        android:id="@+id/btnSend"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Отправить"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        android:layout_margin="8dp"/>
+        <!-- Loading -->
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressMessages"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/nf_primary"
+            app:indicatorSize="34dp" />
 
-    <!-- Кнопка "Short Reply" -->
-    <Button
-        android:id="@+id/btnQuickReply"
-        android:layout_width="wrap_content"
+        <!-- Empty -->
+        <LinearLayout
+            android:id="@+id/layoutChatEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_icon_circle"
+                android:contentDescription="@null"
+                android:padding="15dp"
+                android:src="@drawable/ic_chat_empty"
+                app:tint="@color/nf_primary" />
+
+            <TextView
+                style="@style/TextAppearance.NotiFly.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/chat_empty_title" />
+
+            <TextView
+                style="@style/TextAppearance.NotiFly.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:maxWidth="260dp"
+                android:text="@string/chat_empty_subtitle"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Error -->
+        <LinearLayout
+            android:id="@+id/layoutChatError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_icon_circle"
+                android:backgroundTint="@color/nf_error_container"
+                android:contentDescription="@null"
+                android:padding="15dp"
+                android:src="@drawable/ic_error_outline"
+                app:tint="@color/nf_on_error_container" />
+
+            <TextView
+                style="@style/TextAppearance.NotiFly.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/chat_error_title" />
+
+            <TextView
+                android:id="@+id/tvChatErrorMessage"
+                style="@style/TextAppearance.NotiFly.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:maxWidth="260dp"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRetryMessages"
+                style="@style/Widget.NotiFly.Button.Tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/action_retry" />
+        </LinearLayout>
+
+        <!-- Floating Video Note Circular Preview Container -->
+        <FrameLayout
+            android:id="@+id/layoutVideoNoteOverlay"
+            android:layout_width="236dp"
+            android:layout_height="236dp"
+            android:layout_gravity="center"
+            android:visibility="gone">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="216dp"
+                android:layout_height="216dp"
+                android:layout_gravity="center"
+                app:cardBackgroundColor="@color/nf_surface_variant"
+                app:cardCornerRadius="108dp"
+                app:cardElevation="10dp"
+                app:cardPreventCornerOverlap="false"
+                app:strokeWidth="0dp">
+
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/previewViewVideoNoteChat"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progressVideoNoteChat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:max="600"
+                app:indicatorColor="@color/nf_primary"
+                app:indicatorSize="228dp"
+                app:trackColor="#40FFFFFF"
+                app:trackCornerRadius="4dp"
+                app:trackThickness="5dp" />
+
+            <TextView
+                android:id="@+id/tvVideoNoteTimerChat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_badge_pill"
+                android:backgroundTint="#99000000"
+                android:paddingStart="12dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp"
+                android:text="@string/video_note_timer_default"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnSwitchCamVideoNoteChat"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_icon_circle"
+                android:backgroundTint="#99000000"
+                android:contentDescription="@string/call_switch_camera"
+                android:padding="8dp"
+                android:src="@drawable/ic_switch_camera"
+                app:tint="@android:color/white" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/nf_outline_variant" />
+
+    <!-- Composer Bar -->
+    <FrameLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Short Reply"
-        app:layout_constraintBottom_toTopOf="@+id/etMessage"
-        app:layout_constraintRight_toRightOf="parent"
-        android:layout_margin="8dp"/>
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:background="@color/nf_surface">
+
+        <LinearLayout
+            android:id="@+id/layoutComposer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="bottom"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="10dp">
+
+            <ImageButton
+                android:id="@+id/btnAttach"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/attach_content_desc"
+                android:padding="10dp"
+                android:src="@drawable/ic_attach"
+                app:tint="@color/nf_on_surface_variant" />
+
+            <ImageButton
+                android:id="@+id/btnQuickReply"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_icon_circle"
+                android:backgroundTint="@color/nf_tertiary_container"
+                android:contentDescription="@string/chat_ai_reply"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:src="@drawable/ic_sparkle"
+                app:tint="@color/nf_on_tertiary_container" />
+
+            <EditText
+                android:id="@+id/etMessage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input_rounded"
+                android:hint="@string/chat_message_hint"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="4"
+                android:minHeight="42dp"
+                android:paddingStart="16dp"
+                android:paddingTop="9dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="9dp"
+                android:textColor="@color/nf_on_surface"
+                android:textColorHint="@color/nf_on_surface_variant"
+                android:textSize="15sp" />
+
+            <ImageButton
+                android:id="@+id/btnSend"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_icon_circle"
+                android:backgroundTint="@color/nf_primary"
+                android:contentDescription="@string/action_send"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:src="@drawable/ic_send"
+                android:visibility="gone"
+                app:tint="@color/nf_on_primary" />
+
+            <ImageButton
+                android:id="@+id/btnVoiceRecord"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_icon_circle"
+                android:backgroundTint="@color/nf_primary"
+                android:contentDescription="@string/voice_record_desc"
+                android:padding="10dp"
+                android:src="@drawable/ic_mic"
+                app:tint="@color/nf_on_primary" />
+        </LinearLayout>
+
+        <!-- Voice & Video note recording overlay bar -->
+        <LinearLayout
+            android:id="@+id/layoutRecordingBar"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:background="@color/nf_surface"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:visibility="gone">
+
+            <View
+                android:id="@+id/viewRecDot"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/bg_icon_circle"
+                android:backgroundTint="@color/nf_error" />
+
+            <TextView
+                android:id="@+id/tvRecTimer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="0:00"
+                android:textColor="@color/nf_on_surface"
+                android:textSize="15sp" />
+
+            <ProgressBar
+                android:id="@+id/progressVolumeAmplitude"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="60dp"
+                android:layout_height="6dp"
+                android:layout_marginStart="10dp"
+                android:max="100"
+                android:progress="10"
+                android:progressDrawable="@drawable/bg_badge_pill"
+                android:progressTint="@color/nf_primary" />
+
+            <TextView
+                android:id="@+id/tvSwipeCancel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/record_swipe_hint"
+                android:textColor="@color/nf_on_surface_variant"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/layoutLockedControls"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageButton
+                    android:id="@+id/btnCancelLockedRec"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_icon_circle"
+                    android:backgroundTint="@color/nf_error_container"
+                    android:contentDescription="@string/action_delete"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_delete"
+                    app:tint="@color/nf_on_error_container" />
+
+                <ImageButton
+                    android:id="@+id/btnSwitchCamLockedRec"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_icon_circle"
+                    android:backgroundTint="@color/nf_surface_variant"
+                    android:contentDescription="@string/video_note_title"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_switch_camera"
+                    android:visibility="gone"
+                    app:tint="@color/nf_on_surface" />
+
+                <ImageButton
+                    android:id="@+id/btnSendLockedRec"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_icon_circle"
+                    android:backgroundTint="@color/nf_primary"
+                    android:contentDescription="@string/action_send"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_send"
+                    app:tint="@color/nf_on_primary" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

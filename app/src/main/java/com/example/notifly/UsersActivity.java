@@ -1,32 +1,40 @@
 package com.example.notifly;
 
-import com.example.notifly.models.Contact;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.InputType;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.EditText;
+import android.view.animation.AnimationUtils;
+import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.notifly.adapters.UsersAdapter;
 import com.example.notifly.databinding.ActivityUsersBinding;
+import com.example.notifly.models.Contact;
 import com.example.notifly.models.User;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.slider.Slider;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentChange;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 public class UsersActivity extends AppCompatActivity {
 
@@ -35,10 +43,13 @@ public class UsersActivity extends AppCompatActivity {
     private FirebaseFirestore db;
 
     private UsersAdapter usersAdapter;
-    private List<User> userList = new ArrayList<>();
-    private Map<String, Integer> priorityMap = new HashMap<>();
+    private final List<User> userList = new ArrayList<>();
+    private final Map<String, Integer> priorityMap = new HashMap<>();
 
     private String myUid = "";
+    private boolean hasAnimatedInitialList = false;
+    private ListenerRegistration incomingCallListener;
+    private final Set<String> shownCallIds = new HashSet<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,164 +68,322 @@ public class UsersActivity extends AppCompatActivity {
 
         myUid = mAuth.getCurrentUser().getUid();
 
-        binding.btnSettings.setOnClickListener(v -> startActivity(new Intent(UsersActivity.this, SettingsActivity.class)));
+        UiHelper.applyPressEffect(binding.btnStartChat);
+        binding.btnSettings.setOnClickListener(v -> {
+            startActivity(new Intent(UsersActivity.this, SettingsActivity.class));
+            UiHelper.applyOpenTransition(this);
+        });
         binding.btnStartChat.setOnClickListener(v -> showNewChatDialog());
+        binding.btnRetryUsers.setOnClickListener(v -> loadPrioritiesThenUsers());
 
         setupUsersAdapter();
         loadPrioritiesThenUsers();
+        listenIncomingCalls();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (incomingCallListener != null) {
+            incomingCallListener.remove();
+            incomingCallListener = null;
+        }
+    }
+
+    private void listenIncomingCalls() {
+        if (incomingCallListener != null) {
+            incomingCallListener.remove();
+        }
+        incomingCallListener = db.collection("calls")
+                .whereEqualTo("calleeId", myUid)
+                .whereEqualTo("status", "ringing")
+                .addSnapshotListener(this, (snapshots, error) -> {
+                    if (snapshots == null || isFinishing() || isDestroyed()) return;
+                    long now = System.currentTimeMillis();
+                    for (DocumentChange dc : snapshots.getDocumentChanges()) {
+                        if (dc.getType() != DocumentChange.Type.ADDED) continue;
+                        DocumentSnapshot doc = dc.getDocument();
+                        String callId = doc.getId();
+                        if (shownCallIds.contains(callId)) continue;
+
+                        java.util.Date createdAt = doc.getDate("createdAt");
+                        if (createdAt != null && (now - createdAt.getTime()) > 60_000L) {
+                            continue;
+                        }
+                        shownCallIds.add(callId);
+
+                        String callerId = doc.getString("callerId");
+                        String callerName = doc.getString("callerName");
+                        String callerAvatar = doc.getString("callerAvatar");
+                        String chatId = doc.getString("chatId");
+                        boolean isVideo = Boolean.TRUE.equals(doc.getBoolean("isVideo"));
+
+                        CallNotificationHelper.showIncomingCallNotification(
+                                this, callId, callerId, callerName, callerAvatar, chatId, isVideo
+                        );
+                        Intent intent = new Intent(this, IncomingCallActivity.class);
+                        intent.putExtra(CallActivity.EXTRA_CALL_ID, callId);
+                        intent.putExtra(CallActivity.EXTRA_PEER_ID, callerId);
+                        intent.putExtra(CallActivity.EXTRA_PEER_NAME, callerName);
+                        intent.putExtra(CallActivity.EXTRA_PEER_AVATAR, callerAvatar);
+                        intent.putExtra(CallActivity.EXTRA_CHAT_ID, chatId);
+                        intent.putExtra(CallActivity.EXTRA_IS_VIDEO, isVideo);
+                        startActivity(intent);
+                    }
+                });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mAuth != null && mAuth.getCurrentUser() == null) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+        if (hasAnimatedInitialList) {
+            loadPrioritiesThenUsers();
+        }
     }
 
     private void setupUsersAdapter() {
-        usersAdapter = new UsersAdapter(userList, priorityMap, user -> openChatWithUser(user));
+        usersAdapter = new UsersAdapter(userList, priorityMap, this::openChatWithUser);
         binding.rvUsers.setLayoutManager(new LinearLayoutManager(this));
         binding.rvUsers.setAdapter(usersAdapter);
     }
 
+    private void showState(State state, String errorMessage) {
+        binding.layoutLoading.setVisibility(state == State.LOADING ? View.VISIBLE : View.GONE);
+        binding.layoutEmpty.setVisibility(state == State.EMPTY ? View.VISIBLE : View.GONE);
+        binding.layoutError.setVisibility(state == State.ERROR ? View.VISIBLE : View.GONE);
+        binding.rvUsers.setVisibility(state == State.CONTENT ? View.VISIBLE : View.GONE);
+        if (state == State.ERROR && errorMessage != null) {
+            binding.tvErrorMessage.setText(errorMessage);
+        }
+    }
+
     private void loadPrioritiesThenUsers() {
+        if (userList.isEmpty()) {
+            showState(State.LOADING, null);
+        }
+
         db.collection("contacts").document(myUid).collection("list").get()
-                .addOnSuccessListener(snapshot -> {
+                .addOnSuccessListener(this, snapshot -> {
                     priorityMap.clear();
                     for (DocumentSnapshot doc : snapshot.getDocuments()) {
-                        Integer p = doc.getLong("priority") != null ? doc.getLong("priority").intValue() : 3;
+                        Long raw = doc.getLong("priority");
+                        int p = raw != null ? UiHelper.clampPriority(raw.intValue()) : 3;
                         priorityMap.put(doc.getId(), p);
                     }
+                    loadUsers();
+                })
+                .addOnFailureListener(this, e -> {
+                    // Пробуем загрузить список пользователей даже если приоритеты недоступны
                     loadUsers();
                 });
     }
 
-
-        private void loadUsers() {
-            db.collection("users").get()
-                    .addOnCompleteListener(task -> {
-                        if (task.isSuccessful()) {
-                            userList.clear();
-                            for (DocumentSnapshot doc : task.getResult()) {
-                                User user = doc.toObject(User.class);
-                                if (user != null && !user.getUserId().equals(myUid)) {
-                                    final User currentUser = user;
-                                    db.collection("contacts")
-                                            .document(myUid)
-                                            .collection("list")
-                                            .document(currentUser.getUserId())
-                                            .get()
-                                            .addOnSuccessListener(priorityDoc -> {
-                                                int priority = 3;
-                                                if (priorityDoc.exists()) {
-                                                    Long pr = priorityDoc.getLong("priority");
-                                                    if (pr != null) priority = pr.intValue();
-                                                }
-                                                currentUser.setPriority(priority);
-                                                userList.add(currentUser);
-                                                usersAdapter.notifyDataSetChanged();
-                                            });
-                                }
-                            }
+    private void loadUsers() {
+        db.collection("users").get()
+                .addOnCompleteListener(this, task -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if (!task.isSuccessful() || task.getResult() == null) {
+                        if (userList.isEmpty()) {
+                            showState(State.ERROR, UiHelper.safeErrorMessage(this, task.getException()));
                         } else {
-                            toast("Ошибка загрузки: " + task.getException().getMessage());
+                            toast(getString(R.string.error_load_prefix, UiHelper.safeErrorMessage(this, task.getException())));
                         }
-                    });
-        }
+                        return;
+                    }
+
+                    userList.clear();
+                    for (DocumentSnapshot doc : task.getResult().getDocuments()) {
+                        User user = doc.toObject(User.class);
+                        if (user == null) continue;
+                        if (user.getUserId() == null || user.getUserId().isEmpty()) {
+                            user.setUserId(doc.getId());
+                        }
+                        if (user.getUserId().equals(myUid)) continue;
+
+                        Integer savedPriority = priorityMap.get(user.getUserId());
+                        user.setPriority(savedPriority != null ? savedPriority : 3);
+                        userList.add(user);
+                    }
+
+                    userList.sort(Comparator.comparing(
+                            u -> u.getName() != null ? u.getName().toLowerCase(Locale.getDefault()) : ""
+                    ));
+
+                    if (userList.isEmpty()) {
+                        usersAdapter.notifyDataSetChanged();
+                        showState(State.EMPTY, null);
+                    } else {
+                        showState(State.CONTENT, null);
+                        usersAdapter.notifyDataSetChanged();
+                        if (!hasAnimatedInitialList && UiHelper.areAnimationsEnabled(this)) {
+                            binding.rvUsers.setLayoutAnimation(
+                                    AnimationUtils.loadLayoutAnimation(this, R.anim.layout_anim_list)
+                            );
+                            binding.rvUsers.scheduleLayoutAnimation();
+                        }
+                        hasAnimatedInitialList = true;
+                    }
+                });
+    }
 
     private void showNewChatDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Введите email пользователя");
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_single_input, null);
+        TextInputLayout til = dialogView.findViewById(R.id.tilDialogInput);
+        TextInputEditText et = dialogView.findViewById(R.id.etDialogInput);
+        til.setHint(getString(R.string.dialog_new_chat_hint));
+        et.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
 
-        final EditText input = new EditText(this);
-        input.setHint("example@mail.com");
-        input.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        builder.setView(input);
-
-        builder.setPositiveButton("Начать чат", (dialog, which) -> {
-            String enteredEmail = input.getText().toString().trim();
-            if (!enteredEmail.isEmpty()) {
-                findUserByEmail(enteredEmail);
-            } else {
-                toast("Email не может быть пустым");
-            }
-        });
-
-        builder.setNegativeButton("Отмена", null);
-        builder.show();
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_new_chat_title)
+                .setView(dialogView)
+                .setPositiveButton(R.string.dialog_new_chat_action, (dialog, which) -> {
+                    String enteredEmail = et.getText() != null ? et.getText().toString().trim() : "";
+                    if (!enteredEmail.isEmpty()) {
+                        findUserByEmail(enteredEmail);
+                    } else {
+                        toast(getString(R.string.error_empty_email));
+                    }
+                })
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
     }
 
     private void findUserByEmail(String email) {
+        String myEmail = mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getEmail() : null;
+        if (myEmail != null && myEmail.equalsIgnoreCase(email)) {
+            toast(getString(R.string.error_self_chat));
+            return;
+        }
+
+        // Сначала ищем в уже загруженном списке без учёта регистра
+        for (User cached : userList) {
+            if (cached.getEmail() != null && cached.getEmail().equalsIgnoreCase(email)) {
+                openChatWithUser(cached);
+                return;
+            }
+        }
+
         db.collection("users")
                 .whereEqualTo("email", email)
                 .get()
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
+                .addOnCompleteListener(this, task -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if (task.isSuccessful() && task.getResult() != null) {
                         List<DocumentSnapshot> docs = task.getResult().getDocuments();
                         if (!docs.isEmpty()) {
-                            User user = docs.get(0).toObject(User.class);
-                            if (user != null) openChatWithUser(user);
+                            DocumentSnapshot first = docs.get(0);
+                            User user = first.toObject(User.class);
+                            if (user != null) {
+                                if (user.getUserId() == null || user.getUserId().isEmpty()) {
+                                    user.setUserId(first.getId());
+                                }
+                                if (user.getUserId().equals(myUid)) {
+                                    toast(getString(R.string.error_self_chat));
+                                    return;
+                                }
+                                openChatWithUser(user);
+                            }
                         } else {
-                            toast("Пользователь не найден");
+                            toast(getString(R.string.error_user_not_found));
                         }
                     } else {
-                        toast("Ошибка поиска: " + task.getException().getMessage());
+                        toast(getString(R.string.error_search_prefix, UiHelper.safeErrorMessage(this, task.getException())));
                     }
                 });
     }
 
     private void openChatWithUser(User user) {
-        // Սկզբում ստուգում ենք՝ արդյոք կա պահված priotity տվյալ
+        if (user == null || user.getUserId() == null) return;
+        Integer cached = priorityMap.get(user.getUserId());
+        if (cached != null) {
+            goToChat(user, cached);
+            return;
+        }
+
         db.collection("contacts")
                 .document(myUid)
                 .collection("list")
                 .document(user.getUserId())
                 .get()
-                .addOnSuccessListener(doc -> {
+                .addOnSuccessListener(this, doc -> {
                     if (doc.exists() && doc.contains("priority")) {
-                        int savedPriority = doc.getLong("priority").intValue();
-                        // եթե արդեն պահված է՝ միանգամից բացել չաթը
+                        Long raw = doc.getLong("priority");
+                        int savedPriority = raw != null ? UiHelper.clampPriority(raw.intValue()) : 3;
+                        priorityMap.put(user.getUserId(), savedPriority);
+                        user.setPriority(savedPriority);
+                        usersAdapter.notifyDataSetChanged();
                         goToChat(user, savedPriority);
                     } else {
-                        // եթե պահված չի՝ հարցնել priotity
                         askPriorityAndStartChat(user);
                     }
                 })
-                .addOnFailureListener(e -> {
-                    toast("Սխալ տվյալ ստանալու ժամանակ: " + e.getMessage());
-                });
+                .addOnFailureListener(this, e ->
+                        toast(getString(R.string.error_load_prefix, UiHelper.safeErrorMessage(this, e))));
     }
 
     private void askPriorityAndStartChat(User user) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Ընտրեք priotity " + user.getName() + " համար");
+        View view = LayoutInflater.from(this).inflate(R.layout.dialog_priority_picker, null);
+        Slider slider = view.findViewById(R.id.sliderPriority);
+        TextView tvPreview = view.findViewById(R.id.tvPriorityPreview);
 
-        final EditText input = new EditText(this);
-        input.setHint("1 - 5");
-        input.setInputType(InputType.TYPE_CLASS_NUMBER);
-        builder.setView(input);
+        updatePriorityPreview(tvPreview, (int) slider.getValue());
+        slider.addOnChangeListener((s, value, fromUser) -> updatePriorityPreview(tvPreview, (int) value));
 
-        builder.setPositiveButton("Շարունակել", (dialog, which) -> {
-            int priority = 3;
-            try {
-                priority = Integer.parseInt(input.getText().toString().trim());
-            } catch (NumberFormatException ignored) {}
+        String displayName = (user.getName() != null && !user.getName().isEmpty())
+                ? user.getName()
+                : getString(R.string.default_user_name);
 
-            // պահում ենք Firestore-ում
-            db.collection("contacts")
-                    .document(myUid)
-                    .collection("list")
-                    .document(user.getUserId())
-                    .set(new Contact(user.getUserId(), priority));
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(getString(R.string.dialog_priority_title, displayName))
+                .setView(view)
+                .setPositiveButton(R.string.action_continue, (dialog, which) -> {
+                    int priority = UiHelper.clampPriority((int) slider.getValue());
+                    priorityMap.put(user.getUserId(), priority);
+                    user.setPriority(priority);
+                    usersAdapter.notifyDataSetChanged();
 
-            goToChat(user, priority);
-        });
+                    db.collection("contacts")
+                            .document(myUid)
+                            .collection("list")
+                            .document(user.getUserId())
+                            .set(new Contact(user.getUserId(), priority))
+                            .addOnSuccessListener(unused -> goToChat(user, priority))
+                            .addOnFailureListener(e -> {
+                                toast(getString(R.string.error_load_prefix, UiHelper.safeErrorMessage(this, e)));
+                                goToChat(user, priority);
+                            });
+                })
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
 
-        builder.setNegativeButton("Չեղարկել", null);
-        builder.show();
+    private void updatePriorityPreview(TextView tv, int priority) {
+        tv.setText(getString(R.string.users_priority_format, priority, UiHelper.getPriorityLabel(this, priority)));
+        tv.setTextColor(UiHelper.getPriorityFgColor(this, priority));
+        tv.setBackgroundTintList(ColorStateList.valueOf(UiHelper.getPriorityBgColor(this, priority)));
     }
 
     private void goToChat(User user, int priority) {
         Intent i = new Intent(UsersActivity.this, ChatActivity.class);
         i.putExtra("receiverId", user.getUserId());
         i.putExtra("receiverName", user.getName());
+        i.putExtra("receiverEmail", user.getEmail());
+        i.putExtra("receiverAvatar", user.getAvatarUrl());
         i.putExtra("receiverPriority", priority);
         startActivity(i);
+        UiHelper.applyOpenTransition(this);
     }
+
     private void toast(String msg) {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+    }
+
+    private enum State {
+        LOADING, CONTENT, EMPTY, ERROR
     }
 }
