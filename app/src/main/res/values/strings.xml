@@ -18,6 +18,9 @@
     <string name="theme_purple">Фиолетовая</string>
     <string name="theme_orange">Оранжевая</string>
     <string name="theme_red">Красная</string>
+    <string name="settings_section_appearance">Внешний вид</string>
+    <string name="settings_theme">Цветовая тема</string>
+    <string name="settings_theme_desc">Выберите цветовую схему приложения</string>
 
     <!-- Login -->
     <string name="login_title">С возвращением</string>

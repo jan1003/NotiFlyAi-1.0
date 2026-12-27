@@ -264,6 +264,117 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Appearance: выбор темы -->
+            <TextView
+                style="@style/TextAppearance.NotiFly.SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/settings_section_appearance" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardAppearance"
+                style="@style/Widget.NotiFly.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_circle"
+                            android:contentDescription="@null"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_settings"
+                            app:tint="@color/nf_primary" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/TextAppearance.NotiFly.Title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_theme"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                style="@style/TextAppearance.NotiFly.Body"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/settings_theme_desc"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <RadioGroup
+                        android:id="@+id/radioTheme"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/radioThemeBlue"
+                            style="@style/Widget.NotiFly.ThemeOption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/nf_blue_primary"
+                            android:text="@string/theme_blue" />
+
+                        <RadioButton
+                            android:id="@+id/radioThemeGreen"
+                            style="@style/Widget.NotiFly.ThemeOption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/nf_green_primary"
+                            android:text="@string/theme_green" />
+
+                        <RadioButton
+                            android:id="@+id/radioThemePurple"
+                            style="@style/Widget.NotiFly.ThemeOption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/nf_purple_primary"
+                            android:text="@string/theme_purple" />
+
+                        <RadioButton
+                            android:id="@+id/radioThemeOrange"
+                            style="@style/Widget.NotiFly.ThemeOption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/nf_orange_primary"
+                            android:text="@string/theme_orange" />
+
+                        <RadioButton
+                            android:id="@+id/radioThemeRed"
+                            style="@style/Widget.NotiFly.ThemeOption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:buttonTint="@color/nf_red_primary"
+                            android:text="@string/theme_red" />
+                    </RadioGroup>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Sign Out -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSignOut"

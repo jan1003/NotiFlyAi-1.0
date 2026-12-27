@@ -61,6 +61,7 @@ public class SettingsActivity extends AppCompatActivity implements RemindersAdap
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
         binding = ActivitySettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -85,13 +86,61 @@ public class SettingsActivity extends AppCompatActivity implements RemindersAdap
         UiHelper.animateFadeSlideIn(binding.cardProfile, 0);
         UiHelper.animateFadeSlideIn(binding.cardNotifications, 50);
         UiHelper.animateFadeSlideIn(binding.cardReminders, 100);
+        UiHelper.animateFadeSlideIn(binding.cardAppearance, 150);
         UiHelper.applyPressEffect(binding.btnSaveName);
         UiHelper.applyPressEffect(binding.btnSignOut);
+
+        setupThemePicker();
 
         loadProfile();
         setupReminders();
         syncRemindersFromFirestore();
         setupListeners();
+    }
+
+    private void setupThemePicker() {
+        int checkedId;
+        switch (ThemeManager.getTheme(this)) {
+            case ThemeManager.GREEN:
+                checkedId = R.id.radioThemeGreen;
+                break;
+            case ThemeManager.PURPLE:
+                checkedId = R.id.radioThemePurple;
+                break;
+            case ThemeManager.ORANGE:
+                checkedId = R.id.radioThemeOrange;
+                break;
+            case ThemeManager.RED:
+                checkedId = R.id.radioThemeRed;
+                break;
+            case ThemeManager.BLUE:
+            default:
+                checkedId = R.id.radioThemeBlue;
+                break;
+        }
+        binding.radioTheme.check(checkedId);
+
+        binding.radioTheme.setOnCheckedChangeListener((group, id) -> {
+            String selected;
+            if (id == R.id.radioThemeGreen) {
+                selected = ThemeManager.GREEN;
+            } else if (id == R.id.radioThemePurple) {
+                selected = ThemeManager.PURPLE;
+            } else if (id == R.id.radioThemeOrange) {
+                selected = ThemeManager.ORANGE;
+            } else if (id == R.id.radioThemeRed) {
+                selected = ThemeManager.RED;
+            } else {
+                selected = ThemeManager.BLUE;
+            }
+
+            if (selected.equals(ThemeManager.getTheme(this))) {
+                return;
+            }
+
+            ThemeManager.setTheme(this, selected);
+            recreate();
+        });
     }
 
     private void loadProfile() {

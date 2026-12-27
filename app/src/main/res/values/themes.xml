@@ -138,6 +138,13 @@
         <item name="navigationIconTint">@color/nf_on_surface</item>
     </style>
 
+    <style name="Widget.NotiFly.ThemeOption" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/nf_on_surface</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
     <!-- Typography helpers -->
     <style name="TextAppearance.NotiFly.Headline" parent="TextAppearance.Material3.HeadlineMedium">
         <item name="android:fontFamily">sans-serif-medium</item>
