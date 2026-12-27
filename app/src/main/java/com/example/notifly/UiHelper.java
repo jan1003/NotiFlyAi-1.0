@@ -155,32 +155,32 @@ public final class UiHelper {
     public static int getPriorityFgColor(Context context, int priority) {
         switch (clampPriority(priority)) {
             case 1:
-                return ContextCompat.getColor(context, R.color.nf_priority_1_fg);
+                return themeColor(context, R.attr.colorOnSurfaceVariant);
             case 2:
-                return ContextCompat.getColor(context, R.color.nf_priority_2_fg);
+                return themeColor(context, R.attr.colorOnSecondaryContainer);
             case 4:
-                return ContextCompat.getColor(context, R.color.nf_priority_4_fg);
+                return themeColor(context, R.attr.colorOnTertiaryContainer);
             case 5:
-                return ContextCompat.getColor(context, R.color.nf_priority_5_fg);
+                return themeColor(context, R.attr.colorOnErrorContainer);
             case 3:
             default:
-                return ContextCompat.getColor(context, R.color.nf_priority_3_fg);
+                return themeColor(context, R.attr.colorOnPrimaryContainer);
         }
     }
 
     public static int getPriorityBgColor(Context context, int priority) {
         switch (clampPriority(priority)) {
             case 1:
-                return ContextCompat.getColor(context, R.color.nf_priority_1_bg);
+                return themeColor(context, R.attr.colorSurfaceVariant);
             case 2:
-                return ContextCompat.getColor(context, R.color.nf_priority_2_bg);
+                return themeColor(context, R.attr.colorSecondaryContainer);
             case 4:
-                return ContextCompat.getColor(context, R.color.nf_priority_4_bg);
+                return themeColor(context, R.attr.colorTertiaryContainer);
             case 5:
-                return ContextCompat.getColor(context, R.color.nf_priority_5_bg);
+                return themeColor(context, R.attr.colorErrorContainer);
             case 3:
             default:
-                return ContextCompat.getColor(context, R.color.nf_priority_3_bg);
+                return themeColor(context, R.attr.colorPrimaryContainer);
         }
     }
 
