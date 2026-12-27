@@ -13,6 +13,12 @@
     <string name="action_close">Закрыть</string>
     <string name="default_user_name">Пользователь</string>
 
+    <string name="theme_blue">Синяя</string>
+    <string name="theme_green">Зелёная</string>
+    <string name="theme_purple">Фиолетовая</string>
+    <string name="theme_orange">Оранжевая</string>
+    <string name="theme_red">Красная</string>
+
     <!-- Login -->
     <string name="login_title">С возвращением</string>
     <string name="login_subtitle">Войдите, чтобы продолжить общение и умные уведомления</string>
