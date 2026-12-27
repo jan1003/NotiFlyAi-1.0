@@ -10,7 +10,7 @@ import com.example.notifly.databinding.ActivityIncomingCallBinding;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 
-public class IncomingCallActivity extends AppCompatActivity {
+public class IncomingCallActivity extends BaseActivity {
 
     private ActivityIncomingCallBinding binding;
     private FirebaseFirestore db;

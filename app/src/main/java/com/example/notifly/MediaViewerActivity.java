@@ -23,7 +23,7 @@ import com.bumptech.glide.request.target.Target;
 import com.example.notifly.databinding.ActivityMediaViewerBinding;
 import com.example.notifly.models.Message;
 
-public class MediaViewerActivity extends AppCompatActivity {
+public class MediaViewerActivity extends BaseActivity {
 
     private ActivityMediaViewerBinding binding;
     private String mediaUrl;

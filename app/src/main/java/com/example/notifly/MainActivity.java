@@ -1,30 +1,24 @@
+package com.example.notifly;
+
+import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
+import com.google.firebase.auth.FirebaseAuth;
 
-
-
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        //setContentView(R.layout.activity_main);
-
-
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-
-       // View rootView = findViewById(R.id.main);
-       // if (rootView != null) {
-            //ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, insets) -> {
-               // WindowInsetsCompat systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-               // v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-               // return insets;
-          //  });
-       // }
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        Intent intent;
+        if (auth.getCurrentUser() != null) {
+            intent = new Intent(this, UsersActivity.class);
+        } else {
+            intent = new Intent(this, LoginActivity.class);
+        }
+        startActivity(intent);
+        finish();
     }
 }

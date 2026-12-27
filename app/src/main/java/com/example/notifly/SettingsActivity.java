@@ -38,7 +38,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class SettingsActivity extends AppCompatActivity implements RemindersAdapter.OnReminderActionListener {
+public class SettingsActivity extends BaseActivity implements RemindersAdapter.OnReminderActionListener {
 
     private ActivitySettingsBinding binding;
     private FirebaseAuth mAuth;

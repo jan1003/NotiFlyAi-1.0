@@ -53,7 +53,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class CallActivity extends AppCompatActivity {
+public class CallActivity extends BaseActivity {
 
     public static final String EXTRA_CALL_ID = "call_id";
     public static final String EXTRA_PEER_ID = "peer_id";

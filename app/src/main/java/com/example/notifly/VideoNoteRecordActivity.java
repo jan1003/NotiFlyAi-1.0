@@ -28,7 +28,7 @@ import com.google.common.util.concurrent.ListenableFuture;
 import java.io.File;
 import java.util.UUID;
 
-public class VideoNoteRecordActivity extends AppCompatActivity {
+public class VideoNoteRecordActivity extends BaseActivity {
 
     public static final String EXTRA_FILE_PATH = "video_note_file_path";
     public static final String EXTRA_DURATION_MS = "video_note_duration_ms";
