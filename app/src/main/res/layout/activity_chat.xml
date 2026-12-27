@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nf_background"
+    android:background="?android:attr/colorBackground"
     android:orientation="vertical">
 
     <!-- Top App Bar -->
@@ -59,7 +59,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textColor="@color/nf_on_surface_variant"
+                    android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -71,7 +71,7 @@
                 android:contentDescription="@string/call_audio_desc"
                 android:padding="9dp"
                 android:src="@drawable/ic_call"
-                app:tint="@color/nf_on_surface" />
+                app:tint="?attr/colorOnSurface" />
 
             <ImageButton
                 android:id="@+id/btnVideoCall"
@@ -81,14 +81,14 @@
                 android:contentDescription="@string/call_video_desc"
                 android:padding="9dp"
                 android:src="@drawable/ic_videocam"
-                app:tint="@color/nf_on_surface" />
+                app:tint="?attr/colorOnSurface" />
         </LinearLayout>
     </com.google.android.material.appbar.MaterialToolbar>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/nf_outline_variant" />
+        android:background="?attr/colorOutlineVariant" />
 
     <!-- Messages area -->
     <FrameLayout
@@ -112,7 +112,7 @@
             android:layout_gravity="center"
             android:indeterminate="true"
             android:visibility="gone"
-            app:indicatorColor="@color/nf_primary"
+            app:indicatorColor="?attr/colorPrimary"
             app:indicatorSize="34dp" />
 
         <!-- Empty -->
@@ -133,7 +133,7 @@
                 android:contentDescription="@null"
                 android:padding="15dp"
                 android:src="@drawable/ic_chat_empty"
-                app:tint="@color/nf_primary" />
+                app:tint="?attr/colorPrimary" />
 
             <TextView
                 style="@style/TextAppearance.NotiFly.Title"
@@ -168,11 +168,11 @@
                 android:layout_width="60dp"
                 android:layout_height="60dp"
                 android:background="@drawable/bg_icon_circle"
-                android:backgroundTint="@color/nf_error_container"
+                android:backgroundTint="?attr/colorErrorContainer"
                 android:contentDescription="@null"
                 android:padding="15dp"
                 android:src="@drawable/ic_error_outline"
-                app:tint="@color/nf_on_error_container" />
+                app:tint="?attr/colorOnErrorContainer" />
 
             <TextView
                 style="@style/TextAppearance.NotiFly.Title"
@@ -212,7 +212,7 @@
                 android:layout_width="216dp"
                 android:layout_height="216dp"
                 android:layout_gravity="center"
-                app:cardBackgroundColor="@color/nf_surface_variant"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant"
                 app:cardCornerRadius="108dp"
                 app:cardElevation="10dp"
                 app:cardPreventCornerOverlap="false"
@@ -230,7 +230,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:max="600"
-                app:indicatorColor="@color/nf_primary"
+                app:indicatorColor="?attr/colorPrimary"
                 app:indicatorSize="228dp"
                 app:trackColor="#40FFFFFF"
                 app:trackCornerRadius="4dp"
@@ -270,15 +270,17 @@
     </FrameLayout>
 
     <View
+        android:id="@+id/dividerComposer"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/nf_outline_variant" />
+        android:background="?attr/colorOutlineVariant" />
 
     <!-- Composer Bar -->
     <FrameLayout
+        android:id="@+id/layoutComposerContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/nf_surface">
+        android:background="?attr/colorSurface">
 
         <LinearLayout
             android:id="@+id/layoutComposer"
@@ -300,7 +302,7 @@
                 android:contentDescription="@string/attach_content_desc"
                 android:padding="10dp"
                 android:src="@drawable/ic_attach"
-                app:tint="@color/nf_on_surface_variant" />
+                app:tint="?attr/colorOnSurfaceVariant" />
 
             <ImageButton
                 android:id="@+id/btnQuickReply"
@@ -308,12 +310,12 @@
                 android:layout_height="42dp"
                 android:layout_marginEnd="6dp"
                 android:background="@drawable/bg_icon_circle"
-                android:backgroundTint="@color/nf_tertiary_container"
+                android:backgroundTint="?attr/colorTertiaryContainer"
                 android:contentDescription="@string/chat_ai_reply"
                 android:foreground="?attr/selectableItemBackgroundBorderless"
                 android:padding="10dp"
                 android:src="@drawable/ic_sparkle"
-                app:tint="@color/nf_on_tertiary_container" />
+                app:tint="?attr/colorOnTertiaryContainer" />
 
             <EditText
                 android:id="@+id/etMessage"
@@ -330,8 +332,8 @@
                 android:paddingTop="9dp"
                 android:paddingEnd="16dp"
                 android:paddingBottom="9dp"
-                android:textColor="@color/nf_on_surface"
-                android:textColorHint="@color/nf_on_surface_variant"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant"
                 android:textSize="15sp" />
 
             <ImageButton
@@ -340,13 +342,13 @@
                 android:layout_height="42dp"
                 android:layout_marginStart="6dp"
                 android:background="@drawable/bg_icon_circle"
-                android:backgroundTint="@color/nf_primary"
+                android:backgroundTint="?attr/colorPrimary"
                 android:contentDescription="@string/action_send"
                 android:foreground="?attr/selectableItemBackgroundBorderless"
                 android:padding="10dp"
                 android:src="@drawable/ic_send"
                 android:visibility="gone"
-                app:tint="@color/nf_on_primary" />
+                app:tint="?attr/colorOnPrimary" />
 
             <ImageButton
                 android:id="@+id/btnVoiceRecord"
@@ -354,11 +356,11 @@
                 android:layout_height="42dp"
                 android:layout_marginStart="6dp"
                 android:background="@drawable/bg_icon_circle"
-                android:backgroundTint="@color/nf_primary"
+                android:backgroundTint="?attr/colorPrimary"
                 android:contentDescription="@string/voice_record_desc"
                 android:padding="10dp"
                 android:src="@drawable/ic_mic"
-                app:tint="@color/nf_on_primary" />
+                app:tint="?attr/colorOnPrimary" />
         </LinearLayout>
 
         <!-- Voice & Video note recording overlay bar -->
@@ -366,7 +368,7 @@
             android:id="@+id/layoutRecordingBar"
             android:layout_width="match_parent"
             android:layout_height="58dp"
-            android:background="@color/nf_surface"
+            android:background="?attr/colorSurface"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="12dp"
@@ -378,7 +380,7 @@
                 android:layout_width="10dp"
                 android:layout_height="10dp"
                 android:background="@drawable/bg_icon_circle"
-                android:backgroundTint="@color/nf_error" />
+                android:backgroundTint="?attr/colorError" />
 
             <TextView
                 android:id="@+id/tvRecTimer"
@@ -387,7 +389,7 @@
                 android:layout_marginStart="8dp"
                 android:fontFamily="sans-serif-medium"
                 android:text="0:00"
-                android:textColor="@color/nf_on_surface"
+                android:textColor="?attr/colorOnSurface"
                 android:textSize="15sp" />
 
             <ProgressBar
@@ -399,7 +401,7 @@
                 android:max="100"
                 android:progress="10"
                 android:progressDrawable="@drawable/bg_badge_pill"
-                android:progressTint="@color/nf_primary" />
+                android:progressTint="?attr/colorPrimary" />
 
             <TextView
                 android:id="@+id/tvSwipeCancel"
@@ -409,7 +411,7 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:text="@string/record_swipe_hint"
-                android:textColor="@color/nf_on_surface_variant"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="12sp" />
 
             <LinearLayout
@@ -425,11 +427,11 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:background="@drawable/bg_icon_circle"
-                    android:backgroundTint="@color/nf_error_container"
+                    android:backgroundTint="?attr/colorErrorContainer"
                     android:contentDescription="@string/action_delete"
                     android:padding="9dp"
                     android:src="@drawable/ic_delete"
-                    app:tint="@color/nf_on_error_container" />
+                    app:tint="?attr/colorOnErrorContainer" />
 
                 <ImageButton
                     android:id="@+id/btnSwitchCamLockedRec"
@@ -437,12 +439,12 @@
                     android:layout_height="40dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_icon_circle"
-                    android:backgroundTint="@color/nf_surface_variant"
+                    android:backgroundTint="?attr/colorSurfaceVariant"
                     android:contentDescription="@string/video_note_title"
                     android:padding="9dp"
                     android:src="@drawable/ic_switch_camera"
                     android:visibility="gone"
-                    app:tint="@color/nf_on_surface" />
+                    app:tint="?attr/colorOnSurface" />
 
                 <ImageButton
                     android:id="@+id/btnSendLockedRec"
@@ -450,11 +452,11 @@
                     android:layout_height="40dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_icon_circle"
-                    android:backgroundTint="@color/nf_primary"
+                    android:backgroundTint="?attr/colorPrimary"
                     android:contentDescription="@string/action_send"
                     android:padding="9dp"
                     android:src="@drawable/ic_send"
-                    app:tint="@color/nf_on_primary" />
+                    app:tint="?attr/colorOnPrimary" />
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>
