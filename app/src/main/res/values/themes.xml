@@ -43,18 +43,179 @@
 
     <style name="Theme.NotiFlyAi" parent="Base.Theme.NotiFlyAi" />
 
-    <style name="Theme.Blue" parent="Theme.NotiFlyAi" />
-    <style name="Theme.Green" parent="Theme.NotiFlyAi">
+    <!-- Blue Theme -->
+    <style name="Theme.Blue" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/nf_blue_primary</item>
+        <item name="colorOnPrimary">@color/nf_blue_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nf_blue_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nf_blue_on_primary_container</item>
+        <item name="colorSecondary">@color/nf_blue_secondary</item>
+        <item name="colorOnSecondary">@color/nf_blue_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nf_blue_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nf_blue_on_secondary_container</item>
+        <item name="colorTertiary">@color/nf_blue_tertiary</item>
+        <item name="colorOnTertiary">@color/nf_blue_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/nf_blue_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/nf_blue_on_tertiary_container</item>
+        <item name="colorError">@color/nf_blue_error</item>
+        <item name="colorOnError">@color/nf_blue_on_error</item>
+        <item name="colorErrorContainer">@color/nf_blue_error_container</item>
+        <item name="colorOnErrorContainer">@color/nf_blue_on_error_container</item>
+        <item name="android:colorBackground">@color/nf_blue_background</item>
+        <item name="colorOnBackground">@color/nf_blue_on_background</item>
+        <item name="colorSurface">@color/nf_blue_surface</item>
+        <item name="colorOnSurface">@color/nf_blue_on_surface</item>
+        <item name="colorSurfaceVariant">@color/nf_blue_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/nf_blue_on_surface_variant</item>
+        <item name="colorOutline">@color/nf_blue_outline</item>
+        <item name="colorOutlineVariant">@color/nf_blue_outline_variant</item>
+        <item name="android:windowBackground">@color/nf_blue_background</item>
+        <item name="android:statusBarColor">@color/nf_blue_status_bar</item>
+        <item name="android:navigationBarColor">@color/nf_blue_nav_bar</item>
+        <item name="materialButtonStyle">@style/Widget.NotiFly.Button</item>
+        <item name="textInputStyle">@style/Widget.NotiFly.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.NotiFly.Card</item>
+        <item name="toolbarStyle">@style/Widget.NotiFly.Toolbar</item>
+    </style>
+
+    <!-- Green Theme -->
+    <style name="Theme.Green" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/nf_green_primary</item>
+        <item name="colorOnPrimary">@color/nf_green_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nf_green_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nf_green_on_primary_container</item>
+        <item name="colorSecondary">@color/nf_green_secondary</item>
+        <item name="colorOnSecondary">@color/nf_green_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nf_green_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nf_green_on_secondary_container</item>
+        <item name="colorTertiary">@color/nf_green_tertiary</item>
+        <item name="colorOnTertiary">@color/nf_green_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/nf_green_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/nf_green_on_tertiary_container</item>
+        <item name="colorError">@color/nf_green_error</item>
+        <item name="colorOnError">@color/nf_green_on_error</item>
+        <item name="colorErrorContainer">@color/nf_green_error_container</item>
+        <item name="colorOnErrorContainer">@color/nf_green_on_error_container</item>
+        <item name="android:colorBackground">@color/nf_green_background</item>
+        <item name="colorOnBackground">@color/nf_green_on_background</item>
+        <item name="colorSurface">@color/nf_green_surface</item>
+        <item name="colorOnSurface">@color/nf_green_on_surface</item>
+        <item name="colorSurfaceVariant">@color/nf_green_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/nf_green_on_surface_variant</item>
+        <item name="colorOutline">@color/nf_green_outline</item>
+        <item name="colorOutlineVariant">@color/nf_green_outline_variant</item>
+        <item name="android:windowBackground">@color/nf_green_background</item>
+        <item name="android:statusBarColor">@color/nf_green_status_bar</item>
+        <item name="android:navigationBarColor">@color/nf_green_nav_bar</item>
+        <item name="materialButtonStyle">@style/Widget.NotiFly.Button</item>
+        <item name="textInputStyle">@style/Widget.NotiFly.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.NotiFly.Card</item>
+        <item name="toolbarStyle">@style/Widget.NotiFly.Toolbar</item>
     </style>
-    <style name="Theme.Purple" parent="Theme.NotiFlyAi">
+
+    <!-- Purple Theme -->
+    <style name="Theme.Purple" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/nf_purple_primary</item>
+        <item name="colorOnPrimary">@color/nf_purple_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nf_purple_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nf_purple_on_primary_container</item>
+        <item name="colorSecondary">@color/nf_purple_secondary</item>
+        <item name="colorOnSecondary">@color/nf_purple_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nf_purple_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nf_purple_on_secondary_container</item>
+        <item name="colorTertiary">@color/nf_purple_tertiary</item>
+        <item name="colorOnTertiary">@color/nf_purple_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/nf_purple_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/nf_purple_on_tertiary_container</item>
+        <item name="colorError">@color/nf_purple_error</item>
+        <item name="colorOnError">@color/nf_purple_on_error</item>
+        <item name="colorErrorContainer">@color/nf_purple_error_container</item>
+        <item name="colorOnErrorContainer">@color/nf_purple_on_error_container</item>
+        <item name="android:colorBackground">@color/nf_purple_background</item>
+        <item name="colorOnBackground">@color/nf_purple_on_background</item>
+        <item name="colorSurface">@color/nf_purple_surface</item>
+        <item name="colorOnSurface">@color/nf_purple_on_surface</item>
+        <item name="colorSurfaceVariant">@color/nf_purple_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/nf_purple_on_surface_variant</item>
+        <item name="colorOutline">@color/nf_purple_outline</item>
+        <item name="colorOutlineVariant">@color/nf_purple_outline_variant</item>
+        <item name="android:windowBackground">@color/nf_purple_background</item>
+        <item name="android:statusBarColor">@color/nf_purple_status_bar</item>
+        <item name="android:navigationBarColor">@color/nf_purple_nav_bar</item>
+        <item name="materialButtonStyle">@style/Widget.NotiFly.Button</item>
+        <item name="textInputStyle">@style/Widget.NotiFly.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.NotiFly.Card</item>
+        <item name="toolbarStyle">@style/Widget.NotiFly.Toolbar</item>
     </style>
-    <style name="Theme.Orange" parent="Theme.NotiFlyAi">
+
+    <!-- Orange Theme -->
+    <style name="Theme.Orange" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/nf_orange_primary</item>
+        <item name="colorOnPrimary">@color/nf_orange_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nf_orange_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nf_orange_on_primary_container</item>
+        <item name="colorSecondary">@color/nf_orange_secondary</item>
+        <item name="colorOnSecondary">@color/nf_orange_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nf_orange_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nf_orange_on_secondary_container</item>
+        <item name="colorTertiary">@color/nf_orange_tertiary</item>
+        <item name="colorOnTertiary">@color/nf_orange_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/nf_orange_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/nf_orange_on_tertiary_container</item>
+        <item name="colorError">@color/nf_orange_error</item>
+        <item name="colorOnError">@color/nf_orange_on_error</item>
+        <item name="colorErrorContainer">@color/nf_orange_error_container</item>
+        <item name="colorOnErrorContainer">@color/nf_orange_on_error_container</item>
+        <item name="android:colorBackground">@color/nf_orange_background</item>
+        <item name="colorOnBackground">@color/nf_orange_on_background</item>
+        <item name="colorSurface">@color/nf_orange_surface</item>
+        <item name="colorOnSurface">@color/nf_orange_on_surface</item>
+        <item name="colorSurfaceVariant">@color/nf_orange_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/nf_orange_on_surface_variant</item>
+        <item name="colorOutline">@color/nf_orange_outline</item>
+        <item name="colorOutlineVariant">@color/nf_orange_outline_variant</item>
+        <item name="android:windowBackground">@color/nf_orange_background</item>
+        <item name="android:statusBarColor">@color/nf_orange_status_bar</item>
+        <item name="android:navigationBarColor">@color/nf_orange_nav_bar</item>
+        <item name="materialButtonStyle">@style/Widget.NotiFly.Button</item>
+        <item name="textInputStyle">@style/Widget.NotiFly.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.NotiFly.Card</item>
+        <item name="toolbarStyle">@style/Widget.NotiFly.Toolbar</item>
     </style>
-    <style name="Theme.Red" parent="Theme.NotiFlyAi">
+
+    <!-- Red Theme -->
+    <style name="Theme.Red" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/nf_red_primary</item>
+        <item name="colorOnPrimary">@color/nf_red_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nf_red_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nf_red_on_primary_container</item>
+        <item name="colorSecondary">@color/nf_red_secondary</item>
+        <item name="colorOnSecondary">@color/nf_red_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nf_red_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nf_red_on_secondary_container</item>
+        <item name="colorTertiary">@color/nf_red_tertiary</item>
+        <item name="colorOnTertiary">@color/nf_red_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/nf_red_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/nf_red_on_tertiary_container</item>
+        <item name="colorError">@color/nf_red_error</item>
+        <item name="colorOnError">@color/nf_red_on_error</item>
+        <item name="colorErrorContainer">@color/nf_red_error_container</item>
+        <item name="colorOnErrorContainer">@color/nf_red_on_error_container</item>
+        <item name="android:colorBackground">@color/nf_red_background</item>
+        <item name="colorOnBackground">@color/nf_red_on_background</item>
+        <item name="colorSurface">@color/nf_red_surface</item>
+        <item name="colorOnSurface">@color/nf_red_on_surface</item>
+        <item name="colorSurfaceVariant">@color/nf_red_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/nf_red_on_surface_variant</item>
+        <item name="colorOutline">@color/nf_red_outline</item>
+        <item name="colorOutlineVariant">@color/nf_red_outline_variant</item>
+        <item name="android:windowBackground">@color/nf_red_background</item>
+        <item name="android:statusBarColor">@color/nf_red_status_bar</item>
+        <item name="android:navigationBarColor">@color/nf_red_nav_bar</item>
+        <item name="materialButtonStyle">@style/Widget.NotiFly.Button</item>
+        <item name="textInputStyle">@style/Widget.NotiFly.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.NotiFly.Card</item>
+        <item name="toolbarStyle">@style/Widget.NotiFly.Toolbar</item>
     </style>
 
     <!-- Shapes -->
