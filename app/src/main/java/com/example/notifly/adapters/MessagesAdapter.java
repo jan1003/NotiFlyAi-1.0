@@ -333,8 +333,8 @@ public class MessagesAdapter extends RecyclerView.Adapter<MessagesAdapter.MsgVie
             if (isSent) {
                 binding.messageContainer.setGravity(Gravity.END);
                 binding.bubbleLayout.setBackgroundResource(R.drawable.message_bubble_sent);
-                binding.tvMessageText.setTextColor(ContextCompat.getColor(context, R.color.nf_bubble_sent_text));
-                int metaColor = ContextCompat.getColor(context, R.color.nf_bubble_sent_meta);
+                binding.tvMessageText.setTextColor(UiHelper.themeColor(context, R.attr.colorOnPrimary));
+                int metaColor = UiHelper.themeColor(context, R.attr.colorPrimaryContainer);
                 binding.tvMessageTime.setTextColor(metaColor);
                 binding.tvMessageEdited.setTextColor(metaColor);
                 binding.bubbleLayout.setOnLongClickListener(v -> {
@@ -347,8 +347,8 @@ public class MessagesAdapter extends RecyclerView.Adapter<MessagesAdapter.MsgVie
             } else {
                 binding.messageContainer.setGravity(Gravity.START);
                 binding.bubbleLayout.setBackgroundResource(R.drawable.message_bubble_received);
-                binding.tvMessageText.setTextColor(ContextCompat.getColor(context, R.color.nf_bubble_received_text));
-                int metaColor = ContextCompat.getColor(context, R.color.nf_bubble_received_meta);
+                binding.tvMessageText.setTextColor(UiHelper.themeColor(context, R.attr.colorOnSurface));
+                int metaColor = UiHelper.themeColor(context, R.attr.colorOnSurfaceVariant);
                 binding.tvMessageTime.setTextColor(metaColor);
                 binding.tvMessageEdited.setTextColor(metaColor);
                 binding.bubbleLayout.setOnLongClickListener(null);

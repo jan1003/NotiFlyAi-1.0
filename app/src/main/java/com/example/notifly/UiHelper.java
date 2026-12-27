@@ -6,6 +6,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.provider.Settings;
+import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
@@ -19,6 +20,17 @@ public final class UiHelper {
     public static final long DURATION_NORMAL = 220L;
 
     private UiHelper() { }
+
+    public static int themeColor(Context context, int attr) {
+        TypedValue value = new TypedValue();
+        if (context.getTheme().resolveAttribute(attr, value, true)) {
+            if (value.resourceId != 0) {
+                return ContextCompat.getColor(context, value.resourceId);
+            }
+            return value.data;
+        }
+        return 0;
+    }
 
     public static boolean areAnimationsEnabled(Context context) {
         if (context == null) return false;
