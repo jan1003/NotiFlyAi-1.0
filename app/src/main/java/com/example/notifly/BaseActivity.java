@@ -1,6 +1,7 @@
 package com.example.notifly;
 
 import android.app.Activity;
+import android.content.Context;
 import android.os.Bundle;
 
 import java.lang.ref.WeakReference;
@@ -14,6 +15,11 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     /** Все живые Activity, чтобы пересоздавать их при смене темы. */
     private static final List<WeakReference<Activity>> ACTIVE_ACTIVITIES = new ArrayList<>();
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleManager.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {

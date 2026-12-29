@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NotiFly</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Չեղարկել</string>
+    <string name="action_save">Պահպանել</string>
+    <string name="action_continue">Շարունակել</string>
+    <string name="action_retry">Կրկնել</string>
+    <string name="action_edit">Խմբագրել</string>
+    <string name="action_delete">Ջնջել</string>
+    <string name="action_send">Ուղարկել</string>
+    <string name="action_back">Հետ</string>
+    <string name="action_close">Փակել</string>
+    <string name="default_user_name">Օգտատեր</string>
+
+    <string name="theme_blue">Կապույտ</string>
+    <string name="theme_green">Կանաչ</string>
+    <string name="theme_purple">Մանուշակագույն</string>
+    <string name="theme_orange">Նարնջագույն</string>
+    <string name="theme_red">Կարմիր</string>
+    <string name="settings_section_appearance">Արտաքին տեսք</string>
+    <string name="settings_section_language">Լեզու</string>
+    <string name="settings_theme">Գույների թեմա</string>
+    <string name="settings_theme_desc">Ընտրեք հավելվածի գույների սխեման</string>
+    <string name="settings_language">Հավելվածի լեզու</string>
+    <string name="settings_language_desc">Ընտրեք ինտերֆեյսի լեզուն</string>
+
+    <!-- Login -->
+    <string name="login_title">Բարի գալուստ</string>
+    <string name="login_subtitle">Մուտք գործեք՝ շարունակելու համար զրույցներն ու խելացի ծանուցումները</string>
+    <string name="hint_email">Էլ. փոստ</string>
+    <string name="hint_password">Գաղտնաբառ</string>
+    <string name="action_login">Մուտք</string>
+    <string name="action_forgot_password">Մոռացել եք գաղտնաբառը՞</string>
+    <string name="login_no_account">Հաշիվ չունե՞ք։ </string>
+    <string name="login_register_cta">Գրանցվել</string>
+    <string name="error_fill_all_fields">Լրացրեք բոլոր դաշտերը</string>
+    <string name="error_invalid_email">Մուտքագրեք ճիշտ էլ. փոստ</string>
+    <string name="error_short_password">Գաղտնաբառը պետք է լինի առնվազն 6 նշան</string>
+    <string name="error_empty_name">Մուտքագրեք անուն</string>
+    <string name="login_success">Մուտքը հաջողված է</string>
+    <string name="login_error_prefix">Մուտքի սխալ՝ %1$s</string>
+    <string name="reset_password_title">Վերականգնել գաղտնաբառը</string>
+    <string name="reset_password_message">Վերականգնման հղում կուղարկենք Ձեր նշած էլ. փոստին։</string>
+    <string name="reset_password_sent">Վերականգնման նամակն ուղարկվել է</string>
+    <string name="reset_password_error">Չհաջողվեց ուղարկել նամակը՝ %1$s</string>
+    <string name="action_reset_send">Ուղարկել</string>
+
+    <!-- Register -->
+    <string name="register_title">Ստեղծել հաշիվ</string>
+    <string name="register_subtitle">Միացեք NotiFly-ին — զրույցներ և հիշեցումներ AI-ի հետ</string>
+    <string name="hint_name">Օգտանուն</string>
+    <string name="action_register">Գրանցվել</string>
+    <string name="register_has_account">Արդեն ունե՞ք հաշիվ։ </string>
+    <string name="register_login_cta">Մուտք</string>
+    <string name="register_success_verified">Հաշիվը ստեղծված է։ Հաստատման նամակն ուղարկվել է %1$s հասցեին</string>
+    <string name="register_success_no_email">Հաշիվը ստեղծված է, բայց հաստատման նամակը չի ուղարկվել</string>
+    <string name="register_error_prefix">Գրանցման սխալ՝ %1$s</string>
+    <string name="register_profile_error">Հաշիվը ստեղծված է, բայց պրոֆիլը չհաջողվեց պահպանել՝ %1$s</string>
+
+    <!-- Users -->
+    <string name="users_title">Զրույցներ</string>
+    <string name="users_new_chat">Նոր զրույց</string>
+    <string name="users_settings">Կարգավորումներ</string>
+    <string name="users_empty_title">Դեռևս կոնտակտներ չկան</string>
+    <string name="users_empty_subtitle">Հպեք «Նոր զրույց»՝ մեկին գտնելու համար էլ. փոստով</string>
+    <string name="users_error_title">Ցանկը չհաջողվեց բեռնել</string>
+    <string name="users_loading">Կոնտակտները բեռնվում են…</string>
+    <string name="users_priority_format">Առաջնություն %1$d · %2$s</string>
+    <string name="users_priority_short">P%1$d</string>
+    <string name="dialog_new_chat_title">Սկսել նոր զրույց</string>
+    <string name="dialog_new_chat_hint">example@mail.com</string>
+    <string name="dialog_new_chat_action">Գտնել</string>
+    <string name="error_empty_email">Էլ. փոստը չի կարող դատարկ լինել</string>
+    <string name="error_user_not_found">Այս էլ. փոստով օգտատեր չի գտնվել</string>
+    <string name="error_self_chat">Դուք չեք կարող զրուցել Ձեզ հետ</string>
+    <string name="error_search_prefix">Որոնման սխալ՝ %1$s</string>
+    <string name="error_load_prefix">Բեռնման սխալ՝ %1$s</string>
+    <string name="dialog_priority_title">Առաջնություն՝ %1$s</string>
+    <string name="dialog_priority_subtitle">Որոշում է ծանուցումների կարևորությունը զբաղված ռեժիմում (1 — ցածր, 5 — կրիտիկական)</string>
+    <string name="priority_label_1">Ցածր</string>
+    <string name="priority_label_2">Միջինից ցածր</string>
+    <string name="priority_label_3">Նորմալ</string>
+    <string name="priority_label_4">Բարձր</string>
+    <string name="priority_label_5">Կրիտիկական</string>
+    <string name="priority_saved">Առաջնությունը պահպանված է</string>
+
+    <!-- Chat -->
+    <string name="chat_message_hint">Հաղորդագրություն…</string>
+    <string name="chat_ai_reply">AI պատասխան</string>
+    <string name="chat_ai_reply_title">Բարելավել պատասխանը AI-ով</string>
+    <string name="chat_ai_reply_hint">Կարճ սևագիր…</string>
+    <string name="chat_ai_generate">Ստեղծել</string>
+    <string name="chat_ai_generating">AI-ն կազմում է ջրիմուռ պատասխան…</string>
+    <string name="chat_ai_preview_title">Պատրաստի պատասխան</string>
+    <string name="chat_ai_use_in_field">Ավելացնել դաշտին</string>
+    <string name="chat_ai_send_now">Ուղարկել</string>
+    <string name="chat_ai_error">Չհաջողվեց ստանալ պատասխան AI-ից։ Փորձեք ավելի ուշ։</string>
+    <string name="chat_empty_title">Սկսեք զրույցը</string>
+    <string name="chat_empty_subtitle">Գրեք Ձեր առաջին հաղորդագրությունը կամ օգտագործեք AI պատասխանը</string>
+    <string name="chat_error_title">Հաղորդագրությունները չհաջողվեց բեռնել</string>
+    <string name="chat_error_send">Ուղարկման սխալ՝ %1$s</string>
+    <string name="chat_edited_label">խմբ.</string>
+    <string name="chat_edit_message_title">Խմբագրել հաղորդագրությունը</string>
+    <string name="chat_message_updated">Հաղորդագրությունը թարմացված է</string>
+    <string name="chat_reminder_created">Հիշեցում ստեղծված է՝ %1$s</string>
+    <string name="chat_online_subtitle">Առաջնություն %1$d · %2$s</string>
+    <string name="chat_open_profile">Բացել պրոֆիլը</string>
+    <string name="chat_empty_message">Մուտքագրեք հաղորդագրության տեքստը</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Պրոֆիլ</string>
+    <string name="profile_email_label">Էլ. փոստ</string>
+    <string name="profile_priority_label">Ծանուցումների առաջնություն</string>
+    <string name="profile_change_priority">Փոխել առաջնությունը</string>
+    <string name="profile_open_chat">Ուղարկել հաղորդագրություն</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Կարգավորումներ</string>
+    <string name="settings_section_profile">Պրոֆիլ</string>
+    <string name="settings_display_name_hint">Ցուցադրման անուն</string>
+    <string name="settings_save_name">Պահպանել անունը</string>
+    <string name="settings_name_updated">Անունը թարմացված է</string>
+    <string name="settings_name_error">Անունը չհաջողվեց թարմացնել՝ %1$s</string>
+    <string name="settings_avatar_updated">Ավատարը թարմացված է</string>
+    <string name="settings_avatar_error">Ավատարը չհաջողվեց բեռնել՝ %1$s</string>
+    <string name="settings_avatar_hint">Հպեք՝ լուսանկարը փոխելու համար</string>
+    <string name="settings_section_notifications">Ծանուցումներ</string>
+    <string name="settings_busy_mode">Զբաղված ռեժիմ</string>
+    <string name="settings_busy_mode_desc">AI-ն զտում է եկող ծանուցումներն ուղարկողի առաջնության համաձայն</string>
+    <string name="settings_busy_mode_on">Զբաղված ռեժիմը միացված է</string>
+    <string name="settings_busy_mode_off">Զբաղված ռեժիմը անջատված է</string>
+    <string name="settings_section_reminders">Հիշեցումներ</string>
+    <string name="settings_reminders_empty">Դեռևս հիշեցումներ չկան</string>
+    <string name="settings_reminders_empty_desc">Հիշեցումները ստեղծվում են ավտոմատ կերպով, երբ զրույցում համաձայնում եք հանդիպման</string>
+    <string name="settings_reminder_edit_title">Խմբագրել հիշեցումը</string>
+    <string name="settings_reminder_deleted">Հիշեցումը ջնջված է</string>
+    <string name="settings_reminder_updated">Հիշեցումը թարմացված է</string>
+    <string name="settings_reminder_title_hint">Հանդիպման անուն</string>
+    <string name="settings_sign_out">Ելք</string>
+    <string name="settings_sign_out_title">Ելք՞</string>
+    <string name="settings_sign_out_message">Դուք պետք է կրկին մուտքագրեք Ձեր էլ. փոստը և գաղտնաբառը։</string>
+    <string name="settings_notification_permission_denied">Ծանուցման թույլտվությունը չի տրվել — հիշեցումները կարող են չցուցադրվել</string>
+    <string name="settings_exact_alarm_note">Ճշգրիտ ազդանշանները հասանելի չեն, հիշեցումը կհասնել մոտավոր ժամանակին</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_messages">Հաղորդագրություններ</string>
+    <string name="notification_channel_reminders">Հիշեցումներ</string>
+    <string name="notification_reminder_title">Հիշեցում</string>
+    <string name="notification_default_sender">Նոր հաղորդագրություն</string>
+
+    <!-- Error generic -->
+    <string name="error_unknown">անհայտ սխալ</string>
+
+    <!-- Stage 1: Media attachments -->
+    <string name="attach_title">Կցել</string>
+    <string name="attach_camera_photo">Լուսանկարել</string>
+    <string name="attach_camera_video">Նկարահանել տեսանյութ</string>
+    <string name="attach_gallery">Ընտրել պատկերասրահից</string>
+    <string name="attach_video_note">Տեսագրառում</string>
+    <string name="attach_content_desc">Կցել ֆայլ</string>
+    <string name="media_preview_title">Ուղարկվում է մեդիա</string>
+    <string name="media_caption_hint">Ավելացնել վերնագիր…</string>
+    <string name="media_compressing">Ֆայլը պատրաստվում է…</string>
+    <string name="media_too_large">Ֆայլը չափազանց մեծ է (մաքս. %1$d ՄԲ)</string>
+    <string name="media_prepare_error">Ֆայլը չհաջողվեց պատրաստել</string>
+    <string name="media_upload_failed">Բեռնման սխալ — հպեք՝ կրկնելու համար</string>
+    <string name="media_uploading_percent">Բեռնվում է %1$d%%</string>
+    <string name="media_permission_camera">Անհրաժեշտ է տեսախցիկի թույլտվություն</string>
+    <string name="media_viewer_error">Չհաջողվեց բացել մեդիա ֆայլը</string>
+    <string name="media_photo_label">Լուսանկար</string>
+    <string name="media_video_label">Տեսանյութ</string>
+    <string name="media_voice_label">Ձայնային հաղորդագրություն</string>
+    <string name="media_video_note_label">Տեսագրառում</string>
+    <string name="media_retry">Կրկնել</string>
+
+    <!-- Stage 2: Voice messages -->
+    <string name="voice_record_desc">Պահեք՝ ձայնագրելու համար</string>
+    <string name="voice_swipe_to_cancel">← Սահեք՝ չեղարկելու համար</string>
+    <string name="voice_cancelled">Ձայնագրությունը չեղարկված է</string>
+    <string name="voice_too_short">Ձայնագրելու համար պահեք միկրոֆոնի կոճակը</string>
+    <string name="voice_permission_mic">Անհրաժեշտ է միկրոֆոնի թույլտվություն</string>
+    <string name="voice_record_error">Չհաջողվեց սկսել ձայնագրությունը</string>
+    <string name="voice_play_error">Չհաջողվեց նվագարկել ձայնային հաղորդագրությունը</string>
+
+    <!-- Stage 3: Video notes -->
+    <string name="video_note_title">Տեսագրառում</string>
+    <string name="video_note_hint">Մինչև 60 վայրկյան · առջևի տեսախցիկ</string>
+    <string name="video_note_permissions">Անհրաժեշտ են տեսախցիկի և միկրոֆոնի թույլտվություններ</string>
+    <string name="video_note_error">Չհաջողվեց ձայնագրել տեսագրառում</string>
+    <string name="video_note_too_short">Տեսագրառումը չափազանց կարճ է</string>
+    <string name="video_note_stop">Կանգնեցնել</string>
+    <string name="video_note_start">Սկսել ձայնագրությունը</string>
+    <string name="video_note_timer_default">0:00 / 1:00</string>
+    <string name="video_note_timer_format">%1$s / 1:00</string>
+    <string name="record_swipe_hint">← Սահեք՝ չեղարկելու համար  ↑ Ամրագրել</string>
+    <string name="call_switch_camera">Փոխել տեսախցիկը</string>
+
+    <!-- Stage 4: Calls -->
+    <string name="call_audio_desc">Ձայնային զուգահեռ</string>
+    <string name="call_video_desc">Տեսային զուգահեռ</string>
+    <string name="call_incoming_audio">Մուտքային ձայնային զուգահեռ</string>
+    <string name="call_incoming_video">Մուտքային տեսային զուգահեռ</string>
+    <string name="call_accept">Ընդունել</string>
+    <string name="call_decline">Մերժել</string>
+    <string name="call_hangup">Ավարտել</string>
+    <string name="call_calling">Զանգ…</string>
+    <string name="call_connecting">Միանալում…</string>
+    <string name="call_connected">Միացված է</string>
+    <string name="call_rejected">Զանգը մերժված է</string>
+    <string name="call_ended">Զանգն ավարտված է</string>
+    <string name="call_failed">Զանգը չհաջողվեց</string>
+    <string name="call_permission_needed">Զանգերի համար անհրաժեշտ են թույլտվություններ</string>
+    <string name="call_mic_toggle">Միկրոֆոն</string>
+    <string name="call_cam_toggle">Տեսախցիկ</string>
+    <string name="call_switch_cam">Փոխել տեսախցիկը</string>
+    <string name="call_speaker">Բարձրախոս</string>
+    <string name="notification_channel_calls">Զանգեր</string>
+</resources>

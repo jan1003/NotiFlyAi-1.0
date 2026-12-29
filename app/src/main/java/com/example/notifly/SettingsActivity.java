@@ -87,10 +87,12 @@ public class SettingsActivity extends BaseActivity implements RemindersAdapter.O
         UiHelper.animateFadeSlideIn(binding.cardNotifications, 50);
         UiHelper.animateFadeSlideIn(binding.cardReminders, 100);
         UiHelper.animateFadeSlideIn(binding.cardAppearance, 150);
+        UiHelper.animateFadeSlideIn(binding.cardLanguage, 200);
         UiHelper.applyPressEffect(binding.btnSaveName);
         UiHelper.applyPressEffect(binding.btnSignOut);
 
         setupThemePicker();
+        setupLanguagePicker();
 
         loadProfile();
         setupReminders();
@@ -141,6 +143,49 @@ public class SettingsActivity extends BaseActivity implements RemindersAdapter.O
             ThemeManager.setTheme(this, selected);
             // Пересоздаём и настройки, и все остальные экраны в стеке,
             // чтобы новая тема применилась везде, включая окно чатов.
+            recreateAllExcept(this);
+            recreate();
+        });
+    }
+
+    private void setupLanguagePicker() {
+        String current = LocaleManager.getLanguage(this);
+        int checkedId;
+        switch (current) {
+            case LocaleManager.ENGLISH:
+                checkedId = R.id.radioLangEnglish;
+                break;
+            case LocaleManager.GERMAN:
+                checkedId = R.id.radioLangGerman;
+                break;
+            case LocaleManager.ARMENIAN:
+                checkedId = R.id.radioLangArmenian;
+                break;
+            case LocaleManager.RUSSIAN:
+            default:
+                checkedId = R.id.radioLangRussian;
+                break;
+        }
+        binding.radioLanguage.check(checkedId);
+
+        binding.radioLanguage.setOnCheckedChangeListener((group, id) -> {
+            String selected;
+            if (id == R.id.radioLangEnglish) {
+                selected = LocaleManager.ENGLISH;
+            } else if (id == R.id.radioLangGerman) {
+                selected = LocaleManager.GERMAN;
+            } else if (id == R.id.radioLangArmenian) {
+                selected = LocaleManager.ARMENIAN;
+            } else {
+                selected = LocaleManager.RUSSIAN;
+            }
+
+            if (selected.equals(LocaleManager.getLanguage(this))) {
+                return;
+            }
+
+            LocaleManager.setLanguage(this, selected);
+            // Пересоздаём все экраны в стеке, чтобы новый язык применился везде.
             recreateAllExcept(this);
             recreate();
         });

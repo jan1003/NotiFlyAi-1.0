@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NotiFly</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_continue">Fortsetzen</string>
+    <string name="action_retry">Wiederholen</string>
+    <string name="action_edit">Bearbeiten</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_send">Senden</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_close">Schließen</string>
+    <string name="default_user_name">Benutzer</string>
+
+    <string name="theme_blue">Blau</string>
+    <string name="theme_green">Grün</string>
+    <string name="theme_purple">Violett</string>
+    <string name="theme_orange">Orange</string>
+    <string name="theme_red">Rot</string>
+    <string name="settings_section_appearance">Erscheinungsbild</string>
+    <string name="settings_section_language">Sprache</string>
+    <string name="settings_theme">Farbschema</string>
+    <string name="settings_theme_desc">Wählen Sie das Farbschema der App</string>
+    <string name="settings_language">App-Sprache</string>
+    <string name="settings_language_desc">Wählen Sie die Sprache der Benutzeroberfläche</string>
+
+    <!-- Login -->
+    <string name="login_title">Willkommen zurück</string>
+    <string name="login_subtitle">Melden Sie sich an, um weiter zu chatten und intelligente Benachrichtigungen zu erhalten</string>
+    <string name="hint_email">E-Mail</string>
+    <string name="hint_password">Passwort</string>
+    <string name="action_login">Anmelden</string>
+    <string name="action_forgot_password">Passwort vergessen?</string>
+    <string name="login_no_account">Kein Konto? </string>
+    <string name="login_register_cta">Registrieren</string>
+    <string name="error_fill_all_fields">Füllen Sie alle Felder aus</string>
+    <string name="error_invalid_email">Geben Sie eine gültige E-Mail ein</string>
+    <string name="error_short_password">Das Passwort muss mindestens 6 Zeichen enthalten</string>
+    <string name="error_empty_name">Geben Sie einen Namen ein</string>
+    <string name="login_success">Anmeldung erfolgreich</string>
+    <string name="login_error_prefix">Anmeldefehler: %1$s</string>
+    <string name="reset_password_title">Passwort zurücksetzen</string>
+    <string name="reset_password_message">Wir senden einen Wiederherstellungslink an die angegebene E-Mail.</string>
+    <string name="reset_password_sent">E-Mail zum Zurücksetzen gesendet</string>
+    <string name="reset_password_error">E-Mail konnte nicht gesendet werden: %1$s</string>
+    <string name="action_reset_send">Senden</string>
+
+    <!-- Register -->
+    <string name="register_title">Konto erstellen</string>
+    <string name="register_subtitle">Treten Sie NotiFly bei — Chats und Erinnerungen mit KI</string>
+    <string name="hint_name">Benutzername</string>
+    <string name="action_register">Registrieren</string>
+    <string name="register_has_account">Bereits ein Konto? </string>
+    <string name="register_login_cta">Anmelden</string>
+    <string name="register_success_verified">Konto erstellt! Bestätigungs-E-Mail wurde an %1$s gesendet</string>
+    <string name="register_success_no_email">Konto erstellt, aber die Bestätigungs-E-Mail wurde nicht gesendet</string>
+    <string name="register_error_prefix">Registrierungsfehler: %1$s</string>
+    <string name="register_profile_error">Konto erstellt, aber Profil konnte nicht gespeichert werden: %1$s</string>
+
+    <!-- Users -->
+    <string name="users_title">Chats</string>
+    <string name="users_new_chat">Neuer Chat</string>
+    <string name="users_settings">Einstellungen</string>
+    <string name="users_empty_title">Noch keine Kontakte</string>
+    <string name="users_empty_subtitle">Tippen Sie auf „Neuer Chat“, um einen Kontakt per E-Mail zu finden</string>
+    <string name="users_error_title">Liste konnte nicht geladen werden</string>
+    <string name="users_loading">Kontakte werden geladen…</string>
+    <string name="users_priority_format">Priorität %1$d · %2$s</string>
+    <string name="users_priority_short">P%1$d</string>
+    <string name="dialog_new_chat_title">Neuen Chat starten</string>
+    <string name="dialog_new_chat_hint">example@mail.com</string>
+    <string name="dialog_new_chat_action">Suchen</string>
+    <string name="error_empty_email">E-Mail darf nicht leer sein</string>
+    <string name="error_user_not_found">Kein Benutzer mit dieser E-Mail gefunden</string>
+    <string name="error_self_chat">Sie können nicht mit sich selbst chatten</string>
+    <string name="error_search_prefix">Suchfehler: %1$s</string>
+    <string name="error_load_prefix">Ladefehler: %1$s</string>
+    <string name="dialog_priority_title">Priorität für %1$s</string>
+    <string name="dialog_priority_subtitle">Legt die Wichtigkeit von Benachrichtigungen im Beschäftigt-Modus fest (1 — niedrig, 5 — kritisch)</string>
+    <string name="priority_label_1">Niedrig</string>
+    <string name="priority_label_2">Unter durchschnittlich</string>
+    <string name="priority_label_3">Normal</string>
+    <string name="priority_label_4">Hoch</string>
+    <string name="priority_label_5">Kritisch</string>
+    <string name="priority_saved">Priorität gespeichert</string>
+
+    <!-- Chat -->
+    <string name="chat_message_hint">Nachricht…</string>
+    <string name="chat_ai_reply">KI-Antwort</string>
+    <string name="chat_ai_reply_title">Antwort mit KI verbessern</string>
+    <string name="chat_ai_reply_hint">Kurzer Entwurf…</string>
+    <string name="chat_ai_generate">Generieren</string>
+    <string name="chat_ai_generating">KI erstellt eine höfliche Antwort…</string>
+    <string name="chat_ai_preview_title">Fertige Antwort</string>
+    <string name="chat_ai_use_in_field">In Feld einfügen</string>
+    <string name="chat_ai_send_now">Senden</string>
+    <string name="chat_ai_error">Antwort von KI konnte nicht abgerufen werden. Bitte später versuchen.</string>
+    <string name="chat_empty_title">Gespräch beginnen</string>
+    <string name="chat_empty_subtitle">Schreiben Sie die erste Nachricht oder nutzen Sie die KI-Antwort</string>
+    <string name="chat_error_title">Fehler beim Laden der Nachrichten</string>
+    <string name="chat_error_send">Sendefehler: %1$s</string>
+    <string name="chat_edited_label">bearb.</string>
+    <string name="chat_edit_message_title">Nachricht bearbeiten</string>
+    <string name="chat_message_updated">Nachricht aktualisiert</string>
+    <string name="chat_reminder_created">Erinnerung erstellt: %1$s</string>
+    <string name="chat_online_subtitle">Priorität %1$d · %2$s</string>
+    <string name="chat_open_profile">Profil öffnen</string>
+    <string name="chat_empty_message">Geben Sie den Nachrichtentext ein</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_email_label">E-Mail</string>
+    <string name="profile_priority_label">Benachrichtigungspriorität</string>
+    <string name="profile_change_priority">Priorität ändern</string>
+    <string name="profile_open_chat">Nachricht senden</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_section_profile">Profil</string>
+    <string name="settings_display_name_hint">Anzeigename</string>
+    <string name="settings_save_name">Namen speichern</string>
+    <string name="settings_name_updated">Name aktualisiert</string>
+    <string name="settings_name_error">Name konnte nicht aktualisiert werden: %1$s</string>
+    <string name="settings_avatar_updated">Avatar aktualisiert</string>
+    <string name="settings_avatar_error">Avatar konnte nicht hochgeladen werden: %1$s</string>
+    <string name="settings_avatar_hint">Tippen, um Foto zu ändern</string>
+    <string name="settings_section_notifications">Benachrichtigungen</string>
+    <string name="settings_busy_mode">Beschäftigt-Modus</string>
+    <string name="settings_busy_mode_desc">KI filtert eingehende Benachrichtigungen nach der Priorität des Absenders</string>
+    <string name="settings_busy_mode_on">Beschäftigt-Modus eingeschaltet</string>
+    <string name="settings_busy_mode_off">Beschäftigt-Modus ausgeschaltet</string>
+    <string name="settings_section_reminders">Erinnerungen</string>
+    <string name="settings_reminders_empty">Noch keine Erinnerungen</string>
+    <string name="settings_reminders_empty_desc">Erinnerungen werden automatisch erstellt, wenn Sie im Chat eine Vereinbarung treffen</string>
+    <string name="settings_reminder_edit_title">Erinnerung bearbeiten</string>
+    <string name="settings_reminder_deleted">Erinnerung gelöscht</string>
+    <string name="settings_reminder_updated">Erinnerung aktualisiert</string>
+    <string name="settings_reminder_title_hint">Name der Veranstaltung</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sign_out_title">Abmelden?</string>
+    <string name="settings_sign_out_message">Sie müssen E-Mail und Passwort erneut eingeben, um sich anzumelden.</string>
+    <string name="settings_notification_permission_denied">Benachrichtigungsberechtigung nicht erteilt — Erinnerungen werden möglicherweise nicht angezeigt</string>
+    <string name="settings_exact_alarm_note">Exakte Alarme nicht verfügbar, die Erinnerung kommt ungefähr pünktlich</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_messages">Nachrichten</string>
+    <string name="notification_channel_reminders">Erinnerungen</string>
+    <string name="notification_reminder_title">Erinnerung</string>
+    <string name="notification_default_sender">Neue Nachricht</string>
+
+    <!-- Error generic -->
+    <string name="error_unknown">unbekannter Fehler</string>
+
+    <!-- Stage 1: Media attachments -->
+    <string name="attach_title">Anhängen</string>
+    <string name="attach_camera_photo">Foto aufnehmen</string>
+    <string name="attach_camera_video">Video aufnehmen</string>
+    <string name="attach_gallery">Aus Galerie wählen</string>
+    <string name="attach_video_note">Video-Notiz</string>
+    <string name="attach_content_desc">Datei anhängen</string>
+    <string name="media_preview_title">Medien senden</string>
+    <string name="media_caption_hint">Beschriftung hinzufügen…</string>
+    <string name="media_compressing">Datei wird vorbereitet…</string>
+    <string name="media_too_large">Datei ist zu groß (max. %1$d MB)</string>
+    <string name="media_prepare_error">Datei konnte nicht vorbereitet werden</string>
+    <string name="media_upload_failed">Upload-Fehler — tippen zum Wiederholen</string>
+    <string name="media_uploading_percent">Wird hochgeladen %1$d%%</string>
+    <string name="media_permission_camera">Kameraberechtigung erforderlich</string>
+    <string name="media_viewer_error">Mediadatei konnte nicht geöffnet werden</string>
+    <string name="media_photo_label">Foto</string>
+    <string name="media_video_label">Video</string>
+    <string name="media_voice_label">Sprachnachricht</string>
+    <string name="media_video_note_label">Video-Notiz</string>
+    <string name="media_retry">Wiederholen</string>
+
+    <!-- Stage 2: Voice messages -->
+    <string name="voice_record_desc">Halten zum Aufnehmen</string>
+    <string name="voice_swipe_to_cancel">← Wischen zum Abbrechen</string>
+    <string name="voice_cancelled">Aufnahme abgebrochen</string>
+    <string name="voice_too_short">Halten Sie die Mikrofontaste zum Aufnehmen</string>
+    <string name="voice_permission_mic">Mikrofonberechtigung erforderlich</string>
+    <string name="voice_record_error">Aufnahme konnte nicht gestartet werden</string>
+    <string name="voice_play_error">Sprachnachricht konnte nicht abgespielt werden</string>
+
+    <!-- Stage 3: Video notes -->
+    <string name="video_note_title">Video-Notiz</string>
+    <string name="video_note_hint">Bis zu 60 Sekunden · Frontkamera</string>
+    <string name="video_note_permissions">Kamera- und Mikrofonberechtigung erforderlich</string>
+    <string name="video_note_error">Video-Notiz konnte nicht aufgenommen werden</string>
+    <string name="video_note_too_short">Video-Notiz ist zu kurz</string>
+    <string name="video_note_stop">Stoppen</string>
+    <string name="video_note_start">Aufnahme starten</string>
+    <string name="video_note_timer_default">0:00 / 1:00</string>
+    <string name="video_note_timer_format">%1$s / 1:00</string>
+    <string name="record_swipe_hint">← Wischen: abbrechen  ↑ Fixieren</string>
+    <string name="call_switch_camera">Kamera wechseln</string>
+
+    <!-- Stage 4: Calls -->
+    <string name="call_audio_desc">Audioanruf</string>
+    <string name="call_video_desc">Videoanruf</string>
+    <string name="call_incoming_audio">Eingehender Audioanruf</string>
+    <string name="call_incoming_video">Eingehender Videoanruf</string>
+    <string name="call_accept">Annehmen</string>
+    <string name="call_decline">Ablehnen</string>
+    <string name="call_hangup">Auflegen</string>
+    <string name="call_calling">Anruf…</string>
+    <string name="call_connecting">Verbindung…</string>
+    <string name="call_connected">Verbunden</string>
+    <string name="call_rejected">Anruf abgelehnt</string>
+    <string name="call_ended">Anruf beendet</string>
+    <string name="call_failed">Anruf fehlgeschlagen</string>
+    <string name="call_permission_needed">Berechtigungen für Anrufe erforderlich</string>
+    <string name="call_mic_toggle">Mikrofon</string>
+    <string name="call_cam_toggle">Kamera</string>
+    <string name="call_switch_cam">Kamera wechseln</string>
+    <string name="call_speaker">Lautsprecher</string>
+    <string name="notification_channel_calls">Anrufe</string>
+</resources>

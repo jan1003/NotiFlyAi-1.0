@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NotiFly</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_send">Send</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="default_user_name">User</string>
+
+    <string name="theme_blue">Blue</string>
+    <string name="theme_green">Green</string>
+    <string name="theme_purple">Purple</string>
+    <string name="theme_orange">Orange</string>
+    <string name="theme_red">Red</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_language">Language</string>
+    <string name="settings_theme">Color theme</string>
+    <string name="settings_theme_desc">Choose the app color scheme</string>
+    <string name="settings_language">App language</string>
+    <string name="settings_language_desc">Choose the interface language</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to continue chatting and smart notifications</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="action_login">Sign in</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="login_no_account">No account? </string>
+    <string name="login_register_cta">Register</string>
+    <string name="error_fill_all_fields">Fill in all fields</string>
+    <string name="error_invalid_email">Enter a valid email</string>
+    <string name="error_short_password">Password must be at least 6 characters</string>
+    <string name="error_empty_name">Enter a name</string>
+    <string name="login_success">Sign-in successful</string>
+    <string name="login_error_prefix">Sign-in error: %1$s</string>
+    <string name="reset_password_title">Reset password</string>
+    <string name="reset_password_message">We will send a recovery link to the email you provide.</string>
+    <string name="reset_password_sent">Password reset email sent</string>
+    <string name="reset_password_error">Failed to send email: %1$s</string>
+    <string name="action_reset_send">Send</string>
+
+    <!-- Register -->
+    <string name="register_title">Create account</string>
+    <string name="register_subtitle">Join NotiFly — chats and reminders with AI</string>
+    <string name="hint_name">Username</string>
+    <string name="action_register">Register</string>
+    <string name="register_has_account">Already have an account? </string>
+    <string name="register_login_cta">Sign in</string>
+    <string name="register_success_verified">Account created! A verification email was sent to %1$s</string>
+    <string name="register_success_no_email">Account created, but the verification email was not sent</string>
+    <string name="register_error_prefix">Registration error: %1$s</string>
+    <string name="register_profile_error">Account created, but failed to save profile: %1$s</string>
+
+    <!-- Users -->
+    <string name="users_title">Chats</string>
+    <string name="users_new_chat">New chat</string>
+    <string name="users_settings">Settings</string>
+    <string name="users_empty_title">No contacts yet</string>
+    <string name="users_empty_subtitle">Tap “New chat” to find someone by email</string>
+    <string name="users_error_title">Failed to load the list</string>
+    <string name="users_loading">Loading contacts…</string>
+    <string name="users_priority_format">Priority %1$d · %2$s</string>
+    <string name="users_priority_short">P%1$d</string>
+    <string name="dialog_new_chat_title">Start a new chat</string>
+    <string name="dialog_new_chat_hint">example@mail.com</string>
+    <string name="dialog_new_chat_action">Find</string>
+    <string name="error_empty_email">Email cannot be empty</string>
+    <string name="error_user_not_found">No user found with this email</string>
+    <string name="error_self_chat">You cannot chat with yourself</string>
+    <string name="error_search_prefix">Search error: %1$s</string>
+    <string name="error_load_prefix">Loading error: %1$s</string>
+    <string name="dialog_priority_title">Priority for %1$s</string>
+    <string name="dialog_priority_subtitle">Determines the importance of notifications in busy mode (1 — low, 5 — critical)</string>
+    <string name="priority_label_1">Low</string>
+    <string name="priority_label_2">Below average</string>
+    <string name="priority_label_3">Normal</string>
+    <string name="priority_label_4">High</string>
+    <string name="priority_label_5">Critical</string>
+    <string name="priority_saved">Priority saved</string>
+
+    <!-- Chat -->
+    <string name="chat_message_hint">Message…</string>
+    <string name="chat_ai_reply">AI reply</string>
+    <string name="chat_ai_reply_title">Improve reply with AI</string>
+    <string name="chat_ai_reply_hint">Short draft…</string>
+    <string name="chat_ai_generate">Generate</string>
+    <string name="chat_ai_generating">AI is composing a polite reply…</string>
+    <string name="chat_ai_preview_title">Ready reply</string>
+    <string name="chat_ai_use_in_field">Insert into field</string>
+    <string name="chat_ai_send_now">Send</string>
+    <string name="chat_ai_error">Failed to get a reply from AI. Please try again later.</string>
+    <string name="chat_empty_title">Start the conversation</string>
+    <string name="chat_empty_subtitle">Write your first message or use AI reply</string>
+    <string name="chat_error_title">Failed to load messages</string>
+    <string name="chat_error_send">Send error: %1$s</string>
+    <string name="chat_edited_label">ed.</string>
+    <string name="chat_edit_message_title">Edit message</string>
+    <string name="chat_message_updated">Message updated</string>
+    <string name="chat_reminder_created">Reminder created: %1$s</string>
+    <string name="chat_online_subtitle">Priority %1$d · %2$s</string>
+    <string name="chat_open_profile">Open profile</string>
+    <string name="chat_empty_message">Enter the message text</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_email_label">Email</string>
+    <string name="profile_priority_label">Notification priority</string>
+    <string name="profile_change_priority">Change priority</string>
+    <string name="profile_open_chat">Send a message</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_profile">Profile</string>
+    <string name="settings_display_name_hint">Display name</string>
+    <string name="settings_save_name">Save name</string>
+    <string name="settings_name_updated">Name updated</string>
+    <string name="settings_name_error">Failed to update name: %1$s</string>
+    <string name="settings_avatar_updated">Avatar updated</string>
+    <string name="settings_avatar_error">Failed to upload avatar: %1$s</string>
+    <string name="settings_avatar_hint">Tap to change photo</string>
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_busy_mode">Busy mode</string>
+    <string name="settings_busy_mode_desc">AI filters incoming notifications based on sender priority</string>
+    <string name="settings_busy_mode_on">Busy mode enabled</string>
+    <string name="settings_busy_mode_off">Busy mode disabled</string>
+    <string name="settings_section_reminders">Reminders</string>
+    <string name="settings_reminders_empty">No reminders yet</string>
+    <string name="settings_reminders_empty_desc">Reminders are created automatically when you agree on a meeting in chat</string>
+    <string name="settings_reminder_edit_title">Edit reminder</string>
+    <string name="settings_reminder_deleted">Reminder deleted</string>
+    <string name="settings_reminder_updated">Reminder updated</string>
+    <string name="settings_reminder_title_hint">Meeting name</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_sign_out_title">Sign out?</string>
+    <string name="settings_sign_out_message">You will need to enter your email and password again.</string>
+    <string name="settings_notification_permission_denied">Notification permission not granted — reminders may not appear</string>
+    <string name="settings_exact_alarm_note">Exact alarms are unavailable, the reminder will arrive approximately on time</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_messages">Messages</string>
+    <string name="notification_channel_reminders">Reminders</string>
+    <string name="notification_reminder_title">Reminder</string>
+    <string name="notification_default_sender">New message</string>
+
+    <!-- Error generic -->
+    <string name="error_unknown">unknown error</string>
+
+    <!-- Stage 1: Media attachments -->
+    <string name="attach_title">Attach</string>
+    <string name="attach_camera_photo">Take photo</string>
+    <string name="attach_camera_video">Record video</string>
+    <string name="attach_gallery">Choose from gallery</string>
+    <string name="attach_video_note">Video note</string>
+    <string name="attach_content_desc">Attach a file</string>
+    <string name="media_preview_title">Sending media</string>
+    <string name="media_caption_hint">Add a caption…</string>
+    <string name="media_compressing">Preparing file…</string>
+    <string name="media_too_large">File is too large (max %1$d MB)</string>
+    <string name="media_prepare_error">Failed to prepare the file</string>
+    <string name="media_upload_failed">Upload error — tap to retry</string>
+    <string name="media_uploading_percent">Uploading %1$d%%</string>
+    <string name="media_permission_camera">Camera permission required</string>
+    <string name="media_viewer_error">Failed to open the media file</string>
+    <string name="media_photo_label">Photo</string>
+    <string name="media_video_label">Video</string>
+    <string name="media_voice_label">Voice message</string>
+    <string name="media_video_note_label">Video note</string>
+    <string name="media_retry">Retry</string>
+
+    <!-- Stage 2: Voice messages -->
+    <string name="voice_record_desc">Hold to record voice</string>
+    <string name="voice_swipe_to_cancel">← Swipe to cancel</string>
+    <string name="voice_cancelled">Recording cancelled</string>
+    <string name="voice_too_short">Hold the microphone button to record</string>
+    <string name="voice_permission_mic">Microphone permission required</string>
+    <string name="voice_record_error">Failed to start recording</string>
+    <string name="voice_play_error">Failed to play the voice message</string>
+
+    <!-- Stage 3: Video notes -->
+    <string name="video_note_title">Video note</string>
+    <string name="video_note_hint">Up to 60 seconds · front camera</string>
+    <string name="video_note_permissions">Camera and microphone permissions required</string>
+    <string name="video_note_error">Failed to record video note</string>
+    <string name="video_note_too_short">Video note is too short</string>
+    <string name="video_note_stop">Stop</string>
+    <string name="video_note_start">Start recording</string>
+    <string name="video_note_timer_default">0:00 / 1:00</string>
+    <string name="video_note_timer_format">%1$s / 1:00</string>
+    <string name="record_swipe_hint">← Swipe to cancel  ↑ Lock</string>
+    <string name="call_switch_camera">Switch camera</string>
+
+    <!-- Stage 4: Calls -->
+    <string name="call_audio_desc">Audio call</string>
+    <string name="call_video_desc">Video call</string>
+    <string name="call_incoming_audio">Incoming audio call</string>
+    <string name="call_incoming_video">Incoming video call</string>
+    <string name="call_accept">Accept</string>
+    <string name="call_decline">Decline</string>
+    <string name="call_hangup">Hang up</string>
+    <string name="call_calling">Calling…</string>
+    <string name="call_connecting">Connecting…</string>
+    <string name="call_connected">Connected</string>
+    <string name="call_rejected">Call rejected</string>
+    <string name="call_ended">Call ended</string>
+    <string name="call_failed">Call failed</string>
+    <string name="call_permission_needed">Permissions are required for calls</string>
+    <string name="call_mic_toggle">Microphone</string>
+    <string name="call_cam_toggle">Camera</string>
+    <string name="call_switch_cam">Switch camera</string>
+    <string name="call_speaker">Speaker</string>
+    <string name="notification_channel_calls">Calls</string>
+</resources>

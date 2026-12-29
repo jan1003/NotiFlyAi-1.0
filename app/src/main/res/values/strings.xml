@@ -19,8 +19,15 @@
     <string name="theme_orange">Оранжевая</string>
     <string name="theme_red">Красная</string>
     <string name="settings_section_appearance">Внешний вид</string>
+    <string name="settings_section_language">Язык</string>
     <string name="settings_theme">Цветовая тема</string>
     <string name="settings_theme_desc">Выберите цветовую схему приложения</string>
+    <string name="settings_language">Язык приложения</string>
+    <string name="settings_language_desc">Выберите язык интерфейса</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_english">English</string>
+    <string name="language_german">Deutsch</string>
+    <string name="language_armenian">Հայերեն</string>
 
     <!-- Login -->
     <string name="login_title">С возвращением</string>
