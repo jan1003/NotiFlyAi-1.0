@@ -44,7 +44,7 @@
     <style name="Theme.NotiFlyAi" parent="Base.Theme.NotiFlyAi" />
 
     <!-- Blue Theme -->
-    <style name="Theme.Blue" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Blue" parent="Base.Theme.NotiFlyAi">
         <item name="colorPrimary">@color/nf_blue_primary</item>
         <item name="colorOnPrimary">@color/nf_blue_on_primary</item>
         <item name="colorPrimaryContainer">@color/nf_blue_primary_container</item>
@@ -79,7 +79,7 @@
     </style>
 
     <!-- Green Theme -->
-    <style name="Theme.Green" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Green" parent="Base.Theme.NotiFlyAi">
         <item name="colorPrimary">@color/nf_green_primary</item>
         <item name="colorOnPrimary">@color/nf_green_on_primary</item>
         <item name="colorPrimaryContainer">@color/nf_green_primary_container</item>
@@ -114,7 +114,7 @@
     </style>
 
     <!-- Purple Theme -->
-    <style name="Theme.Purple" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Purple" parent="Base.Theme.NotiFlyAi">
         <item name="colorPrimary">@color/nf_purple_primary</item>
         <item name="colorOnPrimary">@color/nf_purple_on_primary</item>
         <item name="colorPrimaryContainer">@color/nf_purple_primary_container</item>
@@ -149,7 +149,7 @@
     </style>
 
     <!-- Orange Theme -->
-    <style name="Theme.Orange" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Orange" parent="Base.Theme.NotiFlyAi">
         <item name="colorPrimary">@color/nf_orange_primary</item>
         <item name="colorOnPrimary">@color/nf_orange_on_primary</item>
         <item name="colorPrimaryContainer">@color/nf_orange_primary_container</item>
@@ -184,7 +184,7 @@
     </style>
 
     <!-- Red Theme -->
-    <style name="Theme.Red" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Red" parent="Base.Theme.NotiFlyAi">
         <item name="colorPrimary">@color/nf_red_primary</item>
         <item name="colorOnPrimary">@color/nf_red_on_primary</item>
         <item name="colorPrimaryContainer">@color/nf_red_primary_container</item>

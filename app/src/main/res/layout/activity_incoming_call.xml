@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0E121B"
+    android:background="?android:attr/colorBackground"
     android:padding="28dp">
 
     <TextView
@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="48dp"
-        android:textColor="#B8C4DF"
+        android:textColor="?android:attr/textColorSecondary"
         android:textSize="15sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -30,7 +30,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvIncomingCallType"
         app:shapeAppearanceOverlay="@style/ShapeAppearance.NotiFly.Circle"
-        app:strokeColor="#3B5BDB"
+        app:strokeColor="?attr/colorPrimary"
         app:strokeWidth="3dp" />
 
     <TextView
@@ -40,7 +40,7 @@
         android:layout_marginTop="24dp"
         android:fontFamily="sans-serif-medium"
         android:gravity="center"
-        android:textColor="@android:color/white"
+        android:textColor="?android:attr/textColorPrimary"
         android:textSize="26sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -68,7 +68,7 @@
                 android:layout_width="68dp"
                 android:layout_height="68dp"
                 android:background="@drawable/bg_icon_circle"
-                android:backgroundTint="#E03131"
+                android:backgroundTint="?attr/colorError"
                 android:contentDescription="@string/call_decline"
                 android:padding="18dp"
                 android:src="@drawable/ic_call_end"
@@ -79,7 +79,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="@string/call_decline"
-                android:textColor="#D0D8EA"
+                android:textColor="?android:attr/textColorSecondary"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -95,7 +95,7 @@
                 android:layout_width="68dp"
                 android:layout_height="68dp"
                 android:background="@drawable/bg_icon_circle"
-                android:backgroundTint="#2F9E44"
+                android:backgroundTint="?attr/colorPrimary"
                 android:contentDescription="@string/call_accept"
                 android:padding="18dp"
                 android:src="@drawable/ic_call"
@@ -106,7 +106,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="@string/call_accept"
-                android:textColor="#D0D8EA"
+                android:textColor="?android:attr/textColorSecondary"
                 android:textSize="13sp" />
         </LinearLayout>
     </LinearLayout>

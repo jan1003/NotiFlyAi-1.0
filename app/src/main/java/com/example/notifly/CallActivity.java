@@ -246,7 +246,7 @@ public class CallActivity extends BaseActivity {
     private void updateControlTints() {
         int active = UiHelper.themeColor(this, R.attr.colorPrimary);
         int neutral = 0x33FFFFFF;
-        int muted = 0xFFE03131;
+        int muted = UiHelper.themeColor(this, R.attr.colorError);
 
         binding.btnToggleMic.setBackgroundTintList(ColorStateList.valueOf(isMicEnabled ? neutral : muted));
         binding.btnToggleCam.setBackgroundTintList(ColorStateList.valueOf(isCamEnabled ? neutral : muted));
