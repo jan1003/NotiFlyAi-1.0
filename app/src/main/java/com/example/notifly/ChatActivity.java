@@ -678,6 +678,9 @@ public class ChatActivity extends BaseActivity {
     private void startVideoNoteRecordingInternal() {
         ListenableFuture<ProcessCameraProvider> future = ProcessCameraProvider.getInstance(this);
         future.addListener(() -> {
+            // Провайдер мог прийти уже после остановки записи (onPause/onStop или свайп-отмена):
+            // биндить камеру бессмысленно и опасно на уничтоженной Activity.
+            if (!isRecordingMedia || isRecordCancelled || isFinishing() || isDestroyed()) return;
             try {
                 cameraProvider = future.get();
                 bindVideoNoteCamera();

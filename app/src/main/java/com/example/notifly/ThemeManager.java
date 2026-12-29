@@ -18,7 +18,6 @@ public final class ThemeManager {
 
     public static final String PREFS_NAME = "app_prefs";
     public static final String THEME_PREFERENCE_KEY = "selected_theme";
-    public static final String LIQUID_GLASS_PREFERENCE_KEY = "liquid_glass_enabled";
 
     /** Идентификаторы тем — те же значения, что хранятся в SharedPreferences. */
     public static final String BLUE = "blue";
@@ -45,20 +44,6 @@ public final class ThemeManager {
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .edit()
                 .putString(THEME_PREFERENCE_KEY, value)
-                .apply();
-    }
-
-    public static boolean isLiquidGlassEnabled(Context context) {
-        if (context == null) return false;
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return prefs.getBoolean(LIQUID_GLASS_PREFERENCE_KEY, false);
-    }
-
-    public static void setLiquidGlassEnabled(Context context, boolean enabled) {
-        if (context == null) return;
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                .edit()
-                .putBoolean(LIQUID_GLASS_PREFERENCE_KEY, enabled)
                 .apply();
     }
 

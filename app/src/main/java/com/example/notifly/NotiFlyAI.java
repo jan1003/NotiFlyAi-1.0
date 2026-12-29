@@ -15,8 +15,18 @@ import java.util.TimeZone;
 public class NotiFlyAI {
 
     private static final String TAG = "NotiFlyAI";
-    private static final String OPENAI_API_KEY = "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";
+    // Ключ больше не хранится в исходниках: он приходит из BuildConfig,
+    // который Gradle собирает из local.properties (см. app/build.gradle.kts).
+    private static final String OPENAI_API_KEY = BuildConfig.OPENAI_API_KEY;
     private static final String OPENAI_URL = "https://api.openai.com/v1/chat/completions";
+
+    /**
+     * Ключ может отсутствовать (пустая заглушка OPENAI_API_KEY= в local.properties).
+     * В этом случае AI-функции отключены и запросы в OpenAI делать бессмысленно.
+     */
+    private static boolean isApiKeyMissing() {
+        return OPENAI_API_KEY == null || OPENAI_API_KEY.trim().isEmpty();
+    }
 
     private static final OkHttpClient client = new OkHttpClient();
 
@@ -34,6 +44,11 @@ public class NotiFlyAI {
     }
 
     public static void shouldNotifyBusyUser(int senderPriority, String messageText, AICallback callback) {
+        if (isApiKeyMissing()) {
+            Log.w(TAG, "OPENAI_API_KEY не задан — пропускаю AI-решение о уведомлении, возвращаю NO");
+            callback.onResult("NO");
+            return;
+        }
         String safeMessage = messageText != null ? messageText : "";
         String prompt = "The user is in Busy Mode. The sender's priority is " + senderPriority + " (1=lowest, 5=highest). "
                 + "Message: \"" + safeMessage + "\". "
@@ -100,6 +115,11 @@ public class NotiFlyAI {
             callback.onError("Сообщение пустое");
             return;
         }
+        if (isApiKeyMissing()) {
+            Log.w(TAG, "OPENAI_API_KEY не задан — генерация расширенного ответа пропущена");
+            callback.onError("Ключ OpenAI API не настроен (задайте OPENAI_API_KEY в local.properties)");
+            return;
+        }
 
         Log.d(TAG, "ShortDraft: [" + shortDraft + "]");
 
@@ -155,6 +175,11 @@ public class NotiFlyAI {
     }
 
     public static void shouldSetReminder(String conversationContext, String senderId, String receiverId, final ReminderCallback callback) {
+        if (isApiKeyMissing()) {
+            Log.w(TAG, "OPENAI_API_KEY не задан — AI-решение о напоминании пропущено");
+            callback.onReminderDecision(false, null, 0);
+            return;
+        }
         SimpleDateFormat refDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
         refDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         String currentUtcDate = refDateFormat.format(new Date());

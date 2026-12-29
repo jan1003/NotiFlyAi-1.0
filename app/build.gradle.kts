@@ -1,8 +1,24 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android") version "1.8.22"
     id("org.jetbrains.kotlin.kapt")
     id("com.google.gms.google-services")
+}
+
+// Секретные ключи читаем из local.properties: файл игнорируется git и не попадает в репозиторий.
+// Пример содержимого local.properties:
+//   sdk.dir=C\:\\Users\\Jan\\AppData\\Local\\Android\\Sdk
+//   OPENAI_API_KEY=sk-proj-...
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.inputStream().use { localProperties.load(it) }
+}
+val openAiApiKey = localProperties.getProperty("OPENAI_API_KEY") ?: ""
+if (openAiApiKey.isBlank()) {
+    logger.warn("NotiFly: OPENAI_API_KEY не задан в local.properties — AI-функции будут отключены.")
 }
 
 android {
@@ -14,10 +30,14 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+
+        // Ключ прокидывается в код сборки, а не хранится в исходниках.
+        buildConfigField("String", "OPENAI_API_KEY", "\"" + openAiApiKey + "\"")
     }
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
