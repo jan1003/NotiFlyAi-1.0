@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="4dp"
     android:layout_marginBottom="4dp"
-    app:cardBackgroundColor="@color/nf_surface_variant"
+    app:cardBackgroundColor="?attr/colorSurfaceVariant"
     app:strokeWidth="0dp">
 
     <LinearLayout
@@ -26,7 +26,7 @@
             android:contentDescription="@null"
             android:padding="8dp"
             android:src="@drawable/ic_calendar_clock"
-            app:tint="@color/nf_primary" />
+            app:tint="?attr/colorPrimary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -50,7 +50,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="@color/nf_on_surface_variant"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -62,7 +62,7 @@
             android:contentDescription="@string/action_edit"
             android:padding="9dp"
             android:src="@drawable/ic_edit"
-            app:tint="@color/nf_on_surface_variant" />
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <ImageButton
             android:id="@+id/btnDeleteReminder"
@@ -72,6 +72,6 @@
             android:contentDescription="@string/action_delete"
             android:padding="9dp"
             android:src="@drawable/ic_delete"
-            app:tint="@color/nf_error" />
+            app:tint="?attr/colorError" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

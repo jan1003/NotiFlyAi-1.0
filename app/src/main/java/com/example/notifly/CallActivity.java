@@ -18,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
+import com.example.notifly.UiHelper;
 import com.example.notifly.databinding.ActivityCallBinding;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentChange;
@@ -243,7 +244,7 @@ public class CallActivity extends BaseActivity {
     }
 
     private void updateControlTints() {
-        int active = ContextCompat.getColor(this, R.color.nf_primary);
+        int active = UiHelper.themeColor(this, R.attr.colorPrimary);
         int neutral = 0x33FFFFFF;
         int muted = 0xFFE03131;
 

@@ -36,4 +36,5 @@
     </style>
 
     <style name="Theme.NotiFlyAi" parent="Base.Theme.NotiFlyAi" />
+
 </resources>

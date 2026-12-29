@@ -34,7 +34,7 @@
                 android:id="@+id/ivMessageMedia"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@color/nf_surface_variant"
+                android:background="?attr/colorSurfaceVariant"
                 android:contentDescription="@string/media_photo_label"
                 android:scaleType="centerCrop"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.NotiFly.Card" />
@@ -122,7 +122,7 @@
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     android:background="@drawable/bg_icon_circle"
-                    android:backgroundTint="@color/nf_error"
+                    android:backgroundTint="?attr/colorError"
                     android:contentDescription="@string/media_retry"
                     android:padding="8dp"
                     android:src="@drawable/ic_refresh"
@@ -212,11 +212,11 @@
                 android:id="@+id/ivVideoNoteThumb"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@color/nf_surface_variant"
+                android:background="?attr/colorSurfaceVariant"
                 android:contentDescription="@string/media_video_note_label"
                 android:scaleType="centerCrop"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.NotiFly.Circle"
-                app:strokeColor="@color/nf_primary"
+                app:strokeColor="?attr/colorPrimary"
                 app:strokeWidth="2dp" />
 
             <ImageView
@@ -264,7 +264,7 @@
                 android:layout_height="48dp"
                 android:layout_gravity="center"
                 android:background="@drawable/bg_icon_circle"
-                android:backgroundTint="@color/nf_error"
+                android:backgroundTint="?attr/colorError"
                 android:contentDescription="@string/media_retry"
                 android:padding="12dp"
                 android:src="@drawable/ic_refresh"
@@ -280,7 +280,7 @@
             android:maxWidth="276dp"
             android:paddingStart="4dp"
             android:paddingEnd="4dp"
-            android:textColor="@color/nf_bubble_received_text"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="15sp" />
 
         <LinearLayout
@@ -299,7 +299,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:text="@string/chat_edited_label"
-                android:textColor="@color/nf_bubble_received_meta"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="11sp"
                 android:textStyle="italic"
                 android:visibility="gone" />
@@ -308,7 +308,7 @@
                 android:id="@+id/tvMessageTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/nf_bubble_received_meta"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>

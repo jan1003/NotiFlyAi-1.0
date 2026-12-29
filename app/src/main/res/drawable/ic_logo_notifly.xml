@@ -4,7 +4,7 @@
     android:viewportWidth="48"
     android:viewportHeight="48">
     <path
-        android:fillColor="@color/nf_primary"
+        android:fillColor="?attr/colorPrimary"
         android:pathData="M14,2h20c6.63,0 12,5.37 12,12v20c0,6.63 -5.37,12 -12,12H14C7.37,46 2,40.63 2,34V14C2,7.37 7.37,2 14,2z" />
     <path
         android:fillColor="@color/white"

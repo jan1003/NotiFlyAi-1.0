@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nf_background">
+    android:background="?android:attr/colorBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -28,13 +28,13 @@
                 android:contentDescription="@string/users_settings"
                 android:padding="10dp"
                 android:src="@drawable/ic_settings"
-                app:tint="@color/nf_on_surface" />
+                app:tint="?attr/colorOnSurface" />
         </com.google.android.material.appbar.MaterialToolbar>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/nf_outline_variant" />
+            android:background="?attr/colorOutlineVariant" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -63,7 +63,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:indeterminate="true"
-                    app:indicatorColor="@color/nf_primary"
+                    app:indicatorColor="?attr/colorPrimary"
                     app:indicatorSize="36dp" />
 
                 <TextView
@@ -71,7 +71,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="@string/users_loading"
-                    android:textColor="@color/nf_on_surface_variant"
+                    android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="14sp" />
             </LinearLayout>
 
@@ -93,7 +93,7 @@
                     android:contentDescription="@null"
                     android:padding="16dp"
                     android:src="@drawable/ic_chat_empty"
-                    app:tint="@color/nf_primary" />
+                    app:tint="?attr/colorPrimary" />
 
                 <TextView
                     style="@style/TextAppearance.NotiFly.Title"
@@ -129,11 +129,11 @@
                     android:layout_width="64dp"
                     android:layout_height="64dp"
                     android:background="@drawable/bg_icon_circle"
-                    android:backgroundTint="@color/nf_error_container"
+                    android:backgroundTint="?attr/colorErrorContainer"
                     android:contentDescription="@null"
                     android:padding="16dp"
                     android:src="@drawable/ic_error_outline"
-                    app:tint="@color/nf_on_error_container" />
+                    app:tint="?attr/colorOnErrorContainer" />
 
                 <TextView
                     style="@style/TextAppearance.NotiFly.Title"

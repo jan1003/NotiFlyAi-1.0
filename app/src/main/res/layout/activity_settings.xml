@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nf_background"
+    android:background="?android:attr/colorBackground"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
@@ -18,7 +18,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/nf_outline_variant" />
+        android:background="?attr/colorOutlineVariant" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -81,11 +81,11 @@
                             android:layout_height="30dp"
                             android:layout_gravity="bottom|end"
                             android:background="@drawable/bg_icon_circle"
-                            android:backgroundTint="@color/nf_primary"
+                            android:backgroundTint="?attr/colorPrimary"
                             android:contentDescription="@string/settings_avatar_hint"
                             android:padding="6dp"
                             android:src="@drawable/ic_camera"
-                            app:tint="@color/nf_on_primary" />
+                            app:tint="?attr/colorOnPrimary" />
 
                         <com.google.android.material.progressindicator.CircularProgressIndicator
                             android:id="@+id/progressAvatar"
@@ -94,7 +94,7 @@
                             android:layout_gravity="center"
                             android:indeterminate="true"
                             android:visibility="gone"
-                            app:indicatorColor="@color/nf_primary"
+                            app:indicatorColor="?attr/colorPrimary"
                             app:indicatorSize="32dp" />
                     </FrameLayout>
 
@@ -103,7 +103,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="@string/settings_avatar_hint"
-                        android:textColor="@color/nf_on_surface_variant"
+                        android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="12sp" />
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -114,7 +114,7 @@
                         android:layout_marginTop="16dp"
                         android:hint="@string/settings_display_name_hint"
                         app:startIconDrawable="@drawable/ic_person"
-                        app:startIconTint="@color/nf_on_surface_variant">
+                        app:startIconTint="?attr/colorOnSurfaceVariant">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etDisplayName"
@@ -122,7 +122,7 @@
                             android:layout_height="wrap_content"
                             android:inputType="textPersonName|textCapWords"
                             android:maxLines="1"
-                            android:textColor="@color/nf_on_surface" />
+                            android:textColor="?attr/colorOnSurface" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.button.MaterialButton
@@ -165,7 +165,7 @@
                         android:contentDescription="@null"
                         android:padding="8dp"
                         android:src="@drawable/ic_notifications"
-                        app:tint="@color/nf_primary" />
+                        app:tint="?attr/colorPrimary" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -235,7 +235,7 @@
                             android:layout_height="40dp"
                             android:contentDescription="@null"
                             android:src="@drawable/ic_calendar_clock"
-                            app:tint="@color/nf_on_surface_variant" />
+                            app:tint="?attr/colorOnSurfaceVariant" />
 
                         <TextView
                             style="@style/TextAppearance.NotiFly.Title"
@@ -299,7 +299,7 @@
                             android:contentDescription="@null"
                             android:padding="8dp"
                             android:src="@drawable/ic_settings"
-                            app:tint="@color/nf_primary" />
+                            app:tint="?attr/colorPrimary" />
 
                         <LinearLayout
                             android:layout_width="0dp"

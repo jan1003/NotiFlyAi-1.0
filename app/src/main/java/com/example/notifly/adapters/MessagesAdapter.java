@@ -9,7 +9,6 @@ import android.view.ViewGroup;
 import android.widget.SeekBar;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -144,8 +143,8 @@ public class MessagesAdapter extends RecyclerView.Adapter<MessagesAdapter.MsgVie
                 Glide.with(context)
                         .load(previewSource)
                         .centerCrop()
-                        .placeholder(R.color.nf_surface_variant)
-                        .error(R.color.nf_surface_variant)
+                        .placeholder(UiHelper.themeColor(context, R.attr.colorSurfaceVariant))
+                        .error(UiHelper.themeColor(context, R.attr.colorSurfaceVariant))
                         .into(binding.ivMessageMedia);
 
                 if (msg.isUploadFailed()) {
@@ -195,13 +194,14 @@ public class MessagesAdapter extends RecyclerView.Adapter<MessagesAdapter.MsgVie
             if (isVoice) {
                 binding.layoutVoice.setVisibility(View.VISIBLE);
                 int accentFg = isSent
-                        ? ContextCompat.getColor(context, R.color.nf_primary)
-                        : ContextCompat.getColor(context, R.color.nf_on_primary);
+                        ? UiHelper.themeColor(context, R.attr.colorOnPrimary)
+                        : UiHelper.themeColor(context, R.attr.colorPrimary);
                 int accentBg = isSent
-                        ? ContextCompat.getColor(context, R.color.nf_bubble_sent_text)
-                        : ContextCompat.getColor(context, R.color.nf_primary);
-                int metaColor = ContextCompat.getColor(context,
-                        isSent ? R.color.nf_bubble_sent_meta : R.color.nf_bubble_received_meta);
+                        ? UiHelper.themeColor(context, R.attr.colorPrimaryContainer)
+                        : UiHelper.themeColor(context, R.attr.colorPrimary);
+                int metaColor = isSent
+                        ? UiHelper.themeColor(context, R.attr.colorOnPrimaryContainer)
+                        : UiHelper.themeColor(context, R.attr.colorOnSurfaceVariant);
 
                 binding.btnVoicePlay.setBackgroundTintList(ColorStateList.valueOf(accentBg));
                 binding.btnVoicePlay.setImageTintList(ColorStateList.valueOf(accentFg));
@@ -216,8 +216,8 @@ public class MessagesAdapter extends RecyclerView.Adapter<MessagesAdapter.MsgVie
                 if (msg.isUploadFailed()) {
                     binding.progressVoiceUpload.setVisibility(View.GONE);
                     binding.btnVoicePlay.setImageResource(R.drawable.ic_refresh);
-                    binding.btnVoicePlay.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.nf_error)));
-                    binding.btnVoicePlay.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.nf_on_error)));
+                    binding.btnVoicePlay.setBackgroundTintList(ColorStateList.valueOf(UiHelper.themeColor(context, R.attr.colorError)));
+                    binding.btnVoicePlay.setImageTintList(ColorStateList.valueOf(UiHelper.themeColor(context, R.attr.colorOnError)));
                     binding.tvVoiceDuration.setText(R.string.media_retry);
                     binding.btnVoicePlay.setOnClickListener(v -> {
                         if (listener != null) listener.onRetryUpload(msg);
@@ -287,8 +287,8 @@ public class MessagesAdapter extends RecyclerView.Adapter<MessagesAdapter.MsgVie
                 Glide.with(context)
                         .load(thumbSrc)
                         .circleCrop()
-                        .placeholder(R.color.nf_surface_variant)
-                        .error(R.color.nf_surface_variant)
+                        .placeholder(UiHelper.themeColor(context, R.attr.colorSurfaceVariant))
+                        .error(UiHelper.themeColor(context, R.attr.colorSurfaceVariant))
                         .into(binding.ivVideoNoteThumb);
 
                 binding.tvVideoNoteDuration.setText(MediaCompressor.formatDuration(msg.getDurationMs()));

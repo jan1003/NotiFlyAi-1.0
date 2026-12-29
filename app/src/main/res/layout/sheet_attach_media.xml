@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/nf_surface"
+    android:background="?attr/colorSurface"
     android:orientation="vertical"
     android:paddingStart="20dp"
     android:paddingTop="14dp"
@@ -16,7 +16,7 @@
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="16dp"
         android:background="@drawable/bg_badge_pill"
-        android:backgroundTint="@color/nf_outline_variant" />
+        android:backgroundTint="?attr/colorOutlineVariant" />
 
     <TextView
         style="@style/TextAppearance.NotiFly.Title"
@@ -41,14 +41,14 @@
             android:contentDescription="@null"
             android:padding="10dp"
             android:src="@drawable/ic_camera"
-            app:tint="@color/nf_primary" />
+            app:tint="?attr/colorPrimary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
             android:text="@string/attach_camera_photo"
-            android:textColor="@color/nf_on_surface"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="15sp" />
     </LinearLayout>
 
@@ -65,18 +65,18 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="@drawable/bg_icon_circle"
-            android:backgroundTint="@color/nf_secondary_container"
+            android:backgroundTint="?attr/colorSecondaryContainer"
             android:contentDescription="@null"
             android:padding="10dp"
             android:src="@drawable/ic_videocam"
-            app:tint="@color/nf_on_secondary_container" />
+            app:tint="?attr/colorOnSecondaryContainer" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
             android:text="@string/attach_camera_video"
-            android:textColor="@color/nf_on_surface"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="15sp" />
     </LinearLayout>
 
@@ -93,18 +93,18 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="@drawable/bg_icon_circle"
-            android:backgroundTint="@color/nf_tertiary_container"
+            android:backgroundTint="?attr/colorSecondaryContainer"
             android:contentDescription="@null"
             android:padding="10dp"
             android:src="@drawable/ic_image"
-            app:tint="@color/nf_on_tertiary_container" />
+            app:tint="?attr/colorOnSecondaryContainer" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
             android:text="@string/attach_gallery"
-            android:textColor="@color/nf_on_surface"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="15sp" />
     </LinearLayout>
 </LinearLayout>

@@ -12,7 +12,7 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="220dp"
-        android:background="@color/nf_surface_variant">
+        android:background="?attr/colorSurfaceVariant">
 
         <ImageView
             android:id="@+id/ivPreviewThumb"
@@ -65,6 +65,6 @@
             android:layout_height="wrap_content"
             android:inputType="textCapSentences|textMultiLine"
             android:maxLines="3"
-            android:textColor="@color/nf_on_surface" />
+            android:textColor="?attr/colorOnSurface" />
     </com.google.android.material.textfield.TextInputLayout>
 </LinearLayout>

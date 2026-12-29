@@ -55,7 +55,13 @@ public final class ThemeManager {
         activity.setTheme(getThemeStyleRes(getTheme(activity)));
     }
 
-    /** @return style-resource темы для выбранного идентификатора. */
+    /**
+     * @return style-resource темы для выбранного идентификатора.
+     *
+     * <p>В тёмном режиме все 5 тем живут в {@code values/colors_<theme>.xml}
+     * (см. {@code <color name="nf_<theme>_...">} c {@code -night} вариантами),
+     * поэтому отдельный night-стиль не нужен.</p>
+     */
     public static int getThemeStyleRes(String theme) {
         if (GREEN.equals(theme)) return R.style.Theme_Green;
         if (PURPLE.equals(theme)) return R.style.Theme_Purple;
