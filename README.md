@@ -11,6 +11,7 @@
 - 👥 **Contacts** — added manually by email address (the "New chat" button); the contact list is empty by default and is tied to your account
 - 🤖 **AI assistant** — powered by the OpenAI API (the key is set separately and is not stored in the repository)
 - 🎨 **Themes** — 5 color themes (blue, green, orange, purple, red) + dark mode; selectable in "Settings"
+- 🌐 **Languages** — interface languages: Russian, English, German, Armenian; selectable in "Settings"
 - 🔔 **Push notifications** — Firebase Cloud Messaging
 
 ## Technologies
@@ -31,8 +32,9 @@ app/src/main/java/com/example/notifly/
 ├── ChatActivity.java       — message and media exchange
 ├── CallActivity.java       — audio/video calls
 ├── IncomingCallActivity.java — incoming call screen
-├── SettingsActivity.java   — theme selection
+├── SettingsActivity.java   — theme and language selection
 ├── ThemeManager.java       — theme management
+├── LocaleManager.java      — interface language management
 └── ...
 ```
 
