@@ -16,6 +16,13 @@ val localPropertiesFile = rootProject.file("local.properties")
 if (localPropertiesFile.exists()) {
     localPropertiesFile.inputStream().use { localProperties.load(it) }
 }
+// Параметры подписи release-сборки читаем из keystore.properties (пароли не хардкодим в build-скрипте).
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+}
+
 val openAiApiKey = localProperties.getProperty("OPENAI_API_KEY") ?: ""
 if (openAiApiKey.isBlank()) {
     logger.warn("NotiFly: OPENAI_API_KEY не задан в local.properties — AI-функции будут отключены.")
@@ -38,6 +45,26 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
+    }
+
+    // Подпись release-APK через keystore.properties + app/notifly-release.jks.
+    signingConfigs {
+        create("release") {
+            if (keystorePropertiesFile.exists()) {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            // Подписываем release сборку, если задан keystore.properties.
+            signingConfig = signingConfigs.getByName("release")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

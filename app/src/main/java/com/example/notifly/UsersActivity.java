@@ -51,6 +51,11 @@ public class UsersActivity extends BaseActivity {
     private ListenerRegistration incomingCallListener;
     private final Set<String> shownCallIds = new HashSet<>();
 
+    // Защита от параллельных/зацикленных загрузок (например, после пересоздания
+    // Activity при смене темы onCreate и onResume могут запустить загрузку одновременно).
+    private boolean loadInProgress = false;
+    private int loadGeneration = 0;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -163,72 +168,117 @@ public class UsersActivity extends BaseActivity {
     }
 
     private void loadPrioritiesThenUsers() {
+        // Не запускаем повторную загрузку, пока предыдущая ещё выполняется
+        if (loadInProgress) return;
+        loadInProgress = true;
+        final int generation = ++loadGeneration;
+
         if (userList.isEmpty()) {
             showState(State.LOADING, null);
         }
 
         db.collection("contacts").document(myUid).collection("list").get()
                 .addOnSuccessListener(this, snapshot -> {
+                    if (generation != loadGeneration || isFinishing() || isDestroyed()) {
+                        loadInProgress = false;
+                        return;
+                    }
                     priorityMap.clear();
+                    List<String> contactIds = new ArrayList<>();
                     for (DocumentSnapshot doc : snapshot.getDocuments()) {
                         Long raw = doc.getLong("priority");
                         int p = raw != null ? UiHelper.clampPriority(raw.intValue()) : 3;
                         priorityMap.put(doc.getId(), p);
+                        contactIds.add(doc.getId());
                     }
-                    loadUsers();
+                    loadUsersByIds(generation, contactIds);
                 })
                 .addOnFailureListener(this, e -> {
-                    // Пробуем загрузить список пользователей даже если приоритеты недоступны
-                    loadUsers();
+                    loadInProgress = false;
+                    if (generation != loadGeneration || isFinishing() || isDestroyed()) return;
+                    if (userList.isEmpty()) {
+                        showState(State.ERROR, UiHelper.safeErrorMessage(this, e));
+                    } else {
+                        toast(getString(R.string.error_load_prefix, UiHelper.safeErrorMessage(this, e)));
+                    }
                 });
     }
 
-    private void loadUsers() {
-        db.collection("users").get()
-                .addOnCompleteListener(this, task -> {
-                    if (isFinishing() || isDestroyed()) return;
-                    if (!task.isSuccessful() || task.getResult() == null) {
-                        if (userList.isEmpty()) {
-                            showState(State.ERROR, UiHelper.safeErrorMessage(this, task.getException()));
+    /**
+     * Загружает карточки пользователей только для тех, кого добавили в контакты.
+     */
+    private void loadUsersByIds(int generation, List<String> contactIds) {
+        if (contactIds.isEmpty()) {
+            loadInProgress = false;
+            userList.clear();
+            usersAdapter.notifyDataSetChanged();
+            showState(State.EMPTY, null);
+            return;
+        }
+
+        final Map<String, User> fetched = new HashMap<>();
+        final java.util.concurrent.atomic.AtomicInteger remaining =
+                new java.util.concurrent.atomic.AtomicInteger(contactIds.size());
+        final boolean[] hasError = {false};
+
+        for (String contactId : contactIds) {
+            db.collection("users").document(contactId).get()
+                    .addOnCompleteListener(task -> {
+                        if (task.isSuccessful() && task.getResult() != null) {
+                            DocumentSnapshot doc = task.getResult();
+                            User user = doc.toObject(User.class);
+                            if (user != null) {
+                                if (user.getUserId() == null || user.getUserId().isEmpty()) {
+                                    user.setUserId(doc.getId());
+                                }
+                                fetched.put(doc.getId(), user);
+                            }
                         } else {
-                            toast(getString(R.string.error_load_prefix, UiHelper.safeErrorMessage(this, task.getException())));
+                            hasError[0] = true;
                         }
-                        return;
-                    }
 
-                    userList.clear();
-                    for (DocumentSnapshot doc : task.getResult().getDocuments()) {
-                        User user = doc.toObject(User.class);
-                        if (user == null) continue;
-                        if (user.getUserId() == null || user.getUserId().isEmpty()) {
-                            user.setUserId(doc.getId());
-                        }
-                        if (user.getUserId().equals(myUid)) continue;
+                        if (remaining.decrementAndGet() != 0) return;
+                        runOnUiThread(() -> {
+                            if (generation != loadGeneration || isFinishing() || isDestroyed()) {
+                                loadInProgress = false;
+                                return;
+                            }
+                            loadInProgress = false;
 
-                        Integer savedPriority = priorityMap.get(user.getUserId());
-                        user.setPriority(savedPriority != null ? savedPriority : 3);
-                        userList.add(user);
-                    }
+                            userList.clear();
+                            for (User user : fetched.values()) {
+                                if (user.getUserId() == null || user.getUserId().equals(myUid)) continue;
+                                Integer savedPriority = priorityMap.get(user.getUserId());
+                                user.setPriority(savedPriority != null ? savedPriority : 3);
+                                userList.add(user);
+                            }
 
-                    userList.sort(Comparator.comparing(
-                            u -> u.getName() != null ? u.getName().toLowerCase(Locale.getDefault()) : ""
-                    ));
+                            userList.sort(Comparator.comparing(
+                                    u -> u.getName() != null ? u.getName().toLowerCase(Locale.getDefault()) : ""
+                            ));
 
-                    if (userList.isEmpty()) {
-                        usersAdapter.notifyDataSetChanged();
-                        showState(State.EMPTY, null);
-                    } else {
-                        showState(State.CONTENT, null);
-                        usersAdapter.notifyDataSetChanged();
-                        if (!hasAnimatedInitialList && UiHelper.areAnimationsEnabled(this)) {
-                            binding.rvUsers.setLayoutAnimation(
-                                    AnimationUtils.loadLayoutAnimation(this, R.anim.layout_anim_list)
-                            );
-                            binding.rvUsers.scheduleLayoutAnimation();
-                        }
-                        hasAnimatedInitialList = true;
-                    }
-                });
+                            if (userList.isEmpty()) {
+                                usersAdapter.notifyDataSetChanged();
+                                if (hasError[0]) {
+                                    showState(State.ERROR, getString(R.string.error_load_prefix,
+                                            UiHelper.safeErrorMessage(this, null)));
+                                } else {
+                                    showState(State.EMPTY, null);
+                                }
+                            } else {
+                                showState(State.CONTENT, null);
+                                usersAdapter.notifyDataSetChanged();
+                                if (!hasAnimatedInitialList && UiHelper.areAnimationsEnabled(this)) {
+                                    binding.rvUsers.setLayoutAnimation(
+                                            AnimationUtils.loadLayoutAnimation(this, R.anim.layout_anim_list)
+                                    );
+                                    binding.rvUsers.scheduleLayoutAnimation();
+                                }
+                                hasAnimatedInitialList = true;
+                            }
+                        });
+                    });
+        }
     }
 
     private void showNewChatDialog() {
@@ -352,7 +402,10 @@ public class UsersActivity extends BaseActivity {
                             .collection("list")
                             .document(user.getUserId())
                             .set(new Contact(user.getUserId(), priority))
-                            .addOnSuccessListener(unused -> goToChat(user, priority))
+                            .addOnSuccessListener(unused -> {
+                                addContactToList(user, priority);
+                                goToChat(user, priority);
+                            })
                             .addOnFailureListener(e -> {
                                 toast(getString(R.string.error_load_prefix, UiHelper.safeErrorMessage(this, e)));
                                 goToChat(user, priority);
@@ -360,6 +413,23 @@ public class UsersActivity extends BaseActivity {
                 })
                 .setNegativeButton(R.string.action_cancel, null)
                 .show();
+    }
+
+    /** Добавляет только что созданный контакт в отображаемый список. */
+    private void addContactToList(User user, int priority) {
+        if (user == null || user.getUserId() == null || user.getUserId().equals(myUid)) return;
+        for (User existing : userList) {
+            if (user.getUserId().equals(existing.getUserId())) return;
+        }
+        priorityMap.put(user.getUserId(), priority);
+        user.setPriority(priority);
+        userList.add(user);
+        userList.sort(Comparator.comparing(
+                u -> u.getName() != null ? u.getName().toLowerCase(Locale.getDefault()) : ""
+        ));
+        usersAdapter.notifyDataSetChanged();
+        showState(State.CONTENT, null);
+        hasAnimatedInitialList = true;
     }
 
     private void updatePriorityPreview(TextView tv, int priority) {
