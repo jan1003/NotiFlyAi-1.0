@@ -139,6 +139,9 @@ public class SettingsActivity extends BaseActivity implements RemindersAdapter.O
             }
 
             ThemeManager.setTheme(this, selected);
+            // Пересоздаём и настройки, и все остальные экраны в стеке,
+            // чтобы новая тема применилась везде, включая окно чатов.
+            recreateAllExcept(this);
             recreate();
         });
     }
