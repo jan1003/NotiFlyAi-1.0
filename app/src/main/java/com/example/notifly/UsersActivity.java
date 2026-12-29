@@ -146,9 +146,10 @@ public class UsersActivity extends BaseActivity {
             finish();
             return;
         }
-        if (hasAnimatedInitialList) {
-            loadPrioritiesThenUsers();
-        }
+        // Загружаем/обновляем список при каждом возврате на экран.
+        // loadInProgress-защита не даёт запустить параллельные загрузки,
+        // а showState(LOADING) показывается только если список пуст.
+        loadPrioritiesThenUsers();
     }
 
     private void setupUsersAdapter() {

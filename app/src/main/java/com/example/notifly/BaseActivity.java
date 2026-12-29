@@ -53,7 +53,8 @@ public abstract class BaseActivity extends AppCompatActivity {
             targets = new ArrayList<>();
             for (WeakReference<Activity> ref : ACTIVE_ACTIVITIES) {
                 Activity activity = ref.get();
-                if (activity != null && activity != except && !activity.isFinishing()) {
+                if (activity != null && activity != except && !activity.isFinishing()
+                        && !activity.isDestroyed()) {
                     targets.add(activity);
                 }
             }
