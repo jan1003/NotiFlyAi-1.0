@@ -1,72 +1,72 @@
 # ✈️ NotiFly
 
-**NotiFly** — Android-мессенджер с голосовыми и видеосообщениями, звонками, напоминаниями и гибкой системой тем оформления.
+**NotiFly** — an Android messenger with voice and video messages, calls, reminders, and a flexible theme system.
 
-## Возможности
+## Features
 
-- 💬 **Личные чаты** — текст, фото, видео, голосовые сообщения
-- 📞 **Звонки** — аудио и видео, входящие звонки с уведомлениями и экраном ожидания
-- 🎙 **Голосовые заметки** — запись и прослушивание сжатого аудио
-- ⏰ **Напоминания** — личные уведомления по времени
-- 👥 **Контакты** — добавляются вручную по email-адресу (кнопка «Новый чат»); список контактов пуст по умолчанию и хранится привязанно к вашему аккаунту
-- 🤖 **AI-ассистент** — ответы на основе OpenAI API (ключ задаётся отдельно и в репозиторий не попадает)
-- 🎨 **Темы оформления** — 5 цветовых тем (синяя, зелёная, оранжевая, фиолетовая, красная) + тёмная тема; выбор в «Настройках»
-- 🔔 **Push-уведомления** — Firebase Cloud Messaging
+- 💬 **Direct chats** — text, photos, video, voice messages
+- 📞 **Calls** — audio and video, incoming calls with notifications and a ring screen
+- 🎙 **Voice notes** — record and playback of compressed audio
+- ⏰ **Reminders** — personal time-based notifications
+- 👥 **Contacts** — added manually by email address (the "New chat" button); the contact list is empty by default and is tied to your account
+- 🤖 **AI assistant** — powered by the OpenAI API (the key is set separately and is not stored in the repository)
+- 🎨 **Themes** — 5 color themes (blue, green, orange, purple, red) + dark mode; selectable in "Settings"
+- 🔔 **Push notifications** — Firebase Cloud Messaging
 
-## Технологии
+## Technologies
 
-| Компонент | Использование |
+| Component | Usage |
 |---|---|
-| Язык | Java |
-| Платформа | Android (minSdk 26, targetSdk 34) |
+| Language | Java |
+| Platform | Android (minSdk 26, targetSdk 34) |
 | Backend | Firebase: Authentication, Firestore, Storage, FCM |
 | UI | Material Components, RecyclerView, View Binding |
-| Сборка | Gradle (Kotlin DSL) |
+| Build | Gradle (Kotlin DSL) |
 
-## Структура
+## Structure
 
 ```
 app/src/main/java/com/example/notifly/
-├── UsersActivity.java      — список контактов, создание чата по email
-├── ChatActivity.java       — обмен сообщениями и медиа
-├── CallActivity.java       — аудио/видеозвонки
-├── IncomingCallActivity.java — экран входящего звонка
-├── SettingsActivity.java   — выбор темы
-├── ThemeManager.java       — управление темами оформления
+├── UsersActivity.java      — contact list, chat creation by email
+├── ChatActivity.java       — message and media exchange
+├── CallActivity.java       — audio/video calls
+├── IncomingCallActivity.java — incoming call screen
+├── SettingsActivity.java   — theme selection
+├── ThemeManager.java       — theme management
 └── ...
 ```
 
-## Сборка
+## Build
 
-1. Skloniруйте репозиторий и откройте проект в Android Studio.
-2. Создайте файл `local.properties` рядом с `settings.gradle.kts`:
+1. Clone the repository and open the project in Android Studio.
+2. Create a `local.properties` file next to `settings.gradle.kts`:
 
    ```properties
-   sdk.dir=C:\\Путь\\к\\Android\\Sdk
-   OPENAI_API_KEY=sk-...   # ключ OpenAI (необязательно, без него AI-функции отключены)
+   sdk.dir=C:\\Path\\to\\Android\\Sdk
+   OPENAI_API_KEY=sk-...   # OpenAI key (optional; AI features are disabled without it)
    ```
 
-3. Подпись release-сборки настраивается через `keystore.properties` и `app/notifly-release.jks`
-   (пароли указаны в `keystore.properties`).
-4. Сборка:
+3. Release signing is configured via `keystore.properties` and `app/notifly-release.jks`
+   (passwords are stored in `keystore.properties`).
+4. Build:
 
    ```bash
    ./gradlew assembleRelease
    ```
 
-## Готовый APK
+## Prebuilt APK
 
-Актуальная подписанная сборка лежит в репозитории: [`app/release/app-release.apk`](app/release/app-release.apk).
+The latest signed build is in the repository: [`app/release/app-release.apk`](app/release/app-release.apk).
 
-> ⚠️ Если на устройстве установлен старый APK, удалите его перед установкой нового — подпись сборки изменилась.
+> ⚠️ If an old APK is installed on your device, remove it before installing the new one — the signing certificate has changed.
 
-## Автор проекта
+## Project Author
 
-**Создатель проекта — [Jan](https://github.com/jan1003)** — идея, дизайн, разработка и ведение проекта.
+**Project creator — [Jan](https://github.com/jan1003)** — idea, design, development, and project maintenance.
 
-**При участии AI:** в разработке также принимала участие модель **Qwen 4** (AI-ассистент) —
-помощь с кодом, рефакторингом и исправлениями.
+**Built with AI:** the **Qwen 4** model (AI assistant) also took part in development —
+help with code, refactoring, and bug fixes.
 
 ---
 
-© 2026 NotiFly. Все права защищены.
+© 2026 NotiFly. All rights reserved.
