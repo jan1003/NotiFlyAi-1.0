@@ -14,9 +14,13 @@ import com.example.notifly.ProfileActivity;
 import com.example.notifly.R;
 import com.example.notifly.UiHelper;
 import com.example.notifly.databinding.ItemUserBinding;
+import com.example.notifly.models.ChatMetadata;
 import com.example.notifly.models.User;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHolder> {
@@ -27,11 +31,13 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
 
     private final List<User> userList;
     private final Map<String, Integer> priorityMap;
+    private final Map<String, ChatMetadata> chatMetadataMap;
     private final OnUserClickListener onUserClickListener;
 
-    public UsersAdapter(List<User> userList, Map<String, Integer> priorityMap, OnUserClickListener listener) {
+    public UsersAdapter(List<User> userList, Map<String, Integer> priorityMap, Map<String, ChatMetadata> chatMetadataMap, OnUserClickListener listener) {
         this.userList = userList;
         this.priorityMap = priorityMap;
+        this.chatMetadataMap = chatMetadataMap;
         this.onUserClickListener = listener;
     }
 
@@ -47,7 +53,8 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
         User user = userList.get(position);
         Integer mapped = user.getUserId() != null ? priorityMap.get(user.getUserId()) : null;
         int priority = UiHelper.clampPriority(mapped != null ? mapped : (user.getPriority() > 0 ? user.getPriority() : 3));
-        holder.bind(user, priority, onUserClickListener);
+        ChatMetadata metadata = user.getUserId() != null ? chatMetadataMap.get(user.getUserId()) : null;
+        holder.bind(user, priority, metadata, onUserClickListener);
     }
 
     @Override
@@ -64,7 +71,7 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
             UiHelper.applyPressEffect(binding.getRoot());
         }
 
-        void bind(final User user, final int priority, final OnUserClickListener listener) {
+        void bind(final User user, final int priority, final ChatMetadata metadata, final OnUserClickListener listener) {
             Context context = binding.getRoot().getContext();
             String displayName = (user.getName() != null && !user.getName().trim().isEmpty())
                     ? user.getName()
@@ -79,6 +86,27 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
             binding.tvPriority.setBackgroundTintList(
                     ColorStateList.valueOf(UiHelper.getPriorityBgColor(context, priority))
             );
+
+            // Отображаем статус "последний раз в сети" и непрочитанные сообщения
+            if (metadata != null) {
+                // Показываем время последнего сообщения
+                if (metadata.getLastMessageTime() != null && metadata.getLastMessageTime() > 0) {
+                    String timeText = formatMessageTime(context, metadata.getLastMessageTime());
+                    binding.tvUserEmail.setText(timeText);
+                }
+                
+                // Показываем количество непрочитанных сообщений
+                if (metadata.isHasUnread()) {
+                    binding.tvUserName.setTextColor(UiHelper.themeColor(context, android.graphics.Color.parseColor("#FF0000")));
+                    binding.tvUserName.setTypeface(binding.tvUserName.getTypeface(), android.graphics.Typeface.BOLD);
+                } else {
+                    binding.tvUserName.setTextColor(UiHelper.themeColor(context, 0)); // Стандартный цвет
+                    binding.tvUserName.setTypeface(binding.tvUserName.getTypeface(), android.graphics.Typeface.NORMAL);
+                }
+            } else {
+                // Если нет метаданных, показываем email
+                binding.tvUserEmail.setText(email);
+            }
 
             if (user.getAvatarUrl() != null && !user.getAvatarUrl().isEmpty()) {
                 Glide.with(context)
@@ -107,6 +135,29 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
                     UiHelper.applyOpenTransition((android.app.Activity) context);
                 }
             });
+        }
+        
+        /**
+         * Форматирует время последнего сообщения для отображения в списке чатов.
+         */
+        private String formatMessageTime(Context context, long timestamp) {
+            long now = System.currentTimeMillis();
+            long diff = now - timestamp;
+            
+            // Если сообщение сегодня, показываем время
+            if (diff < 86400000) { // менее 24 часов
+                SimpleDateFormat sdf = new SimpleDateFormat("HH:mm", Locale.getDefault());
+                return sdf.format(new Date(timestamp));
+            }
+            // Если вчера, показываем "Вчера"
+            else if (diff < 172800000) { // менее 48 часов
+                return context.getString(R.string.last_message_yesterday);
+            }
+            // Иначе показываем дату
+            else {
+                SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yy", Locale.getDefault());
+                return sdf.format(new Date(timestamp));
+            }
         }
     }
 }

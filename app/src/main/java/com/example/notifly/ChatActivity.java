@@ -274,11 +274,63 @@ public class ChatActivity extends BaseActivity {
         binding.btnQuickReply.setOnClickListener(view -> showAiReplyInputDialog());
         binding.btnAttach.setOnClickListener(view -> showAttachBottomSheet());
         binding.btnRetryMessages.setOnClickListener(view -> listenMessagesUpdates());
+        
+        // Обновляем lastSeen при входе в чат
+        updateLastSeen();
+    }
+    
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Отмечаем сообщения как прочитанные при открытии чата
+        markMessagesAsRead();
+    }
+    
+    /**
+     * Отмечает входящие сообщения как прочитанные.
+     */
+    private void markMessagesAsRead() {
+        if (myUid == null || myUid.isEmpty()) return;
+        
+        // Отмечаем все сообщения от собеседника, которые не прочитаны
+        db.collection("chats")
+                .document(chatId)
+                .collection("messages")
+                .whereEqualTo("senderId", receiverId)
+                .whereEqualTo("readAt", null)
+                .get()
+                .addOnCompleteListener(this, task -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    
+                    if (task.isSuccessful() && task.getResult() != null) {
+                        for (com.google.firebase.firestore.DocumentSnapshot doc : task.getResult()) {
+                            // Отмечаем сообщение как прочитанное
+                            doc.getReference().update("readAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                        }
+                    }
+                });
+    }
+    
+    /**
+     * Обновляет время последней активности пользователя.
+     */
+    private void updateLastSeen() {
+        if (myUid == null || myUid.isEmpty()) return;
+        
+        db.collection("users")
+                .document(myUid)
+                .update("lastSeen", System.currentTimeMillis())
+                .addOnCompleteListener(this, task -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    // Не показываем ошибку, если не удалось обновить
+                });
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        // Обновляем lastSeen при выходе из чата
+        updateLastSeen();
         if (isRecordingMedia) {
             isRecordCancelled = true;
             stopMediaRecording(true);
@@ -366,6 +418,9 @@ public class ChatActivity extends BaseActivity {
                 receiverPriority,
                 UiHelper.getPriorityLabel(this, receiverPriority)
         ));
+        
+        // Показываем "последний раз в сети"
+        loadLastSeenStatus();
 
         if (receiverAvatar != null && !receiverAvatar.isEmpty()) {
             Glide.with(this)
@@ -379,6 +434,64 @@ public class ChatActivity extends BaseActivity {
                     .load(R.drawable.default_avatar)
                     .circleCrop()
                     .into(binding.ivChatAvatar);
+        }
+    }
+    
+    /**
+     * Загружает и отображает статус "последний раз в сети" для собеседника.
+     */
+    private void loadLastSeenStatus() {
+        if (receiverId == null || receiverId.isEmpty()) return;
+        
+        db.collection("users")
+                .document(receiverId)
+                .get()
+                .addOnCompleteListener(this, task -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    
+                    if (task.isSuccessful() && task.getResult() != null) {
+                        com.example.notifly.models.User user = task.getResult().toObject(com.example.notifly.models.User.class);
+                        
+                        if (user != null && user.getLastSeen() != null) {
+                            // Показываем время последнего визита
+                            String lastSeenText = formatLastSeen(user.getLastSeen());
+                            binding.tvChatSubtitle.setText(lastSeenText);
+                        } else {
+                            // Если нет информации о последнем визите, показываем стандартный текст
+                            binding.tvChatSubtitle.setText(getString(
+                                    R.string.chat_online_subtitle,
+                                    receiverPriority,
+                                    UiHelper.getPriorityLabel(this, receiverPriority)
+                            ));
+                        }
+                    }
+                });
+    }
+    
+    /**
+     * Форматирует время последнего визита для отображения.
+     */
+    private String formatLastSeen(long lastSeen) {
+        long now = System.currentTimeMillis();
+        long diff = now - lastSeen;
+        
+        // Если был в сети менее 5 минут назад - показываем "в сети"
+        if (diff < 300000) { // 5 минут
+            return getString(R.string.last_seen_online);
+        }
+        // Если сегодня - показываем время
+        else if (diff < 86400000) { // менее 24 часов
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault());
+            return getString(R.string.last_seen_offline, sdf.format(new java.util.Date(lastSeen)));
+        }
+        // Если вчера - показываем "вчера"
+        else if (diff < 172800000) { // менее 48 часов
+            return getString(R.string.last_seen_offline, getString(R.string.last_message_yesterday));
+        }
+        // Иначе показываем дату
+        else {
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd.MM.yy", java.util.Locale.getDefault());
+            return getString(R.string.last_seen_offline, sdf.format(new java.util.Date(lastSeen)));
         }
     }
 

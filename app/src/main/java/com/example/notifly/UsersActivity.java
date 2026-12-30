@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.notifly.adapters.UsersAdapter;
 import com.example.notifly.databinding.ActivityUsersBinding;
+import com.example.notifly.models.ChatMetadata;
 import com.example.notifly.models.Contact;
 import com.example.notifly.models.User;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -45,6 +46,7 @@ public class UsersActivity extends BaseActivity {
     private UsersAdapter usersAdapter;
     private final List<User> userList = new ArrayList<>();
     private final Map<String, Integer> priorityMap = new HashMap<>();
+    private final Map<String, ChatMetadata> chatMetadataMap = new HashMap<>();
 
     private String myUid = "";
     private boolean hasAnimatedInitialList = false;
@@ -153,7 +155,7 @@ public class UsersActivity extends BaseActivity {
     }
 
     private void setupUsersAdapter() {
-        usersAdapter = new UsersAdapter(userList, priorityMap, this::openChatWithUser);
+        usersAdapter = new UsersAdapter(userList, priorityMap, chatMetadataMap, this::openChatWithUser);
         binding.rvUsers.setLayoutManager(new LinearLayoutManager(this));
         binding.rvUsers.setAdapter(usersAdapter);
     }
@@ -201,6 +203,107 @@ public class UsersActivity extends BaseActivity {
                         toast(getString(R.string.error_load_prefix, UiHelper.safeErrorMessage(this, e)));
                     }
                 });
+    }
+
+    /**
+     * Загружает метаданные чатов (последнее сообщение, время, статус прочтения).
+     */
+    private void loadChatMetadata(int generation, List<String> contactIds) {
+        chatMetadataMap.clear();
+        final java.util.concurrent.atomic.AtomicInteger remaining =
+                new java.util.concurrent.atomic.AtomicInteger(contactIds.size());
+
+        for (String contactId : contactIds) {
+            String chatId = myUid.compareTo(contactId) < 0 ? myUid + "_" + contactId : contactId + "_" + myUid;
+            
+            // Загружаем последнее сообщение из чата
+            db.collection("chats")
+                    .document(chatId)
+                    .collection("messages")
+                    .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.DESCENDING)
+                    .limit(1)
+                    .get()
+                    .addOnCompleteListener(this, task -> {
+                        if (generation != loadGeneration || isFinishing() || isDestroyed()) {
+                            remaining.decrementAndGet();
+                            return;
+                        }
+                        
+                        ChatMetadata metadata = new ChatMetadata(chatId, null, null, null, null);
+                        
+                        if (task.isSuccessful() && task.getResult() != null && !task.getResult().isEmpty()) {
+                            com.example.notifly.models.Message lastMsg = 
+                                    task.getResult().getDocuments().get(0).toObject(com.example.notifly.models.Message.class);
+                            
+                            if (lastMsg != null) {
+                                metadata.setLastMessage(lastMsg.getText());
+                                metadata.setLastMessageType(lastMsg.getEffectiveType());
+                                metadata.setLastSenderId(lastMsg.getSenderId());
+                                
+                                // Получаем timestamp как Long
+                                if (lastMsg.getTimestamp() != null) {
+                                    metadata.setLastMessageTime(lastMsg.getTimestamp().getTime());
+                                }
+                                
+                                // Подсчитываем непрочитанные сообщения
+                                countUnreadMessages(chatId, contactId, metadata);
+                            }
+                        } else {
+                            metadata.setLastMessage(null);
+                            metadata.setLastMessageTime(0L);
+                        }
+                        
+                        chatMetadataMap.put(contactId, metadata);
+                        
+                        if (remaining.decrementAndGet() == 0) {
+                            runOnUiThread(() -> {
+                                if (generation != loadGeneration || isFinishing() || isDestroyed()) {
+                                    return;
+                                }
+                                // После загрузки метаданных обновляем список
+                                refreshUserListWithMetadata();
+                            });
+                        }
+                    });
+        }
+    }
+    
+    /**
+     * Подсчитывает количество непрочитанных сообщений от пользователя.
+     */
+    private void countUnreadMessages(String chatId, String senderId, ChatMetadata metadata) {
+        db.collection("chats")
+                .document(chatId)
+                .collection("messages")
+                .whereEqualTo("senderId", senderId)
+                .whereEqualTo("readAt", null)
+                .get()
+                .addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful() && task.getResult() != null) {
+                        metadata.setUnreadCount(task.getResult().size());
+                    }
+                });
+    }
+    
+    /**
+     * Обновляет список пользователей с учётом метаданных чатов.
+     */
+    private void refreshUserListWithMetadata() {
+        if (userList.isEmpty()) return;
+        
+        // Сортируем по времени последнего сообщения (новые сверху)
+        userList.sort((u1, u2) -> {
+            ChatMetadata meta1 = chatMetadataMap.get(u1.getUserId());
+            ChatMetadata meta2 = chatMetadataMap.get(u2.getUserId());
+            
+            Long time1 = (meta1 != null && meta1.getLastMessageTime() != null) ? meta1.getLastMessageTime() : 0L;
+            Long time2 = (meta2 != null && meta2.getLastMessageTime() != null) ? meta2.getLastMessageTime() : 0L;
+            
+            // Сортировка по убыванию (новые сообщения сверху)
+            return Long.compare(time2, time1);
+        });
+        
+        usersAdapter.notifyDataSetChanged();
     }
 
     /**
@@ -255,9 +358,13 @@ public class UsersActivity extends BaseActivity {
                                 userList.add(user);
                             }
 
+                            // Временная сортировка по имени (будет обновлена после загрузки метаданных)
                             userList.sort(Comparator.comparing(
                                     u -> u.getName() != null ? u.getName().toLowerCase(Locale.getDefault()) : ""
                             ));
+                            
+                            // Загружаем метаданные чатов для сортировки по последнему сообщению
+                            loadChatMetadata(generation, contactIds);
 
                             if (userList.isEmpty()) {
                                 usersAdapter.notifyDataSetChanged();

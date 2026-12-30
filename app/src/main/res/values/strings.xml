@@ -12,6 +12,9 @@
     <string name="action_back">Назад</string>
     <string name="action_close">Закрыть</string>
     <string name="default_user_name">Пользователь</string>
+    <string name="last_message_yesterday">Вчера</string>
+    <string name="last_seen_online">в сети</string>
+    <string name="last_seen_offline">был(а) в сети %1$s</string>
 
     <string name="theme_blue">Синяя</string>
     <string name="theme_green">Зелёная</string>

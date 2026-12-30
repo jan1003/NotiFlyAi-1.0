@@ -1,11 +1,18 @@
 package com.example.notifly.models;
 
+import com.google.firebase.firestore.ServerTimestamp;
+import java.util.Date;
+
 public class User {
     private String userId;
     private String name;
     private String email;
     private String avatarUrl;
     private int priority;
+    
+    // Поля для отслеживания активности
+    private Long lastSeen; // timestamp в миллисекундах
+    private Boolean isOnline;
 
     public User() {}
 
@@ -42,6 +49,14 @@ public class User {
     public int getPriority() {
         return priority;
     }
+    
+    public Long getLastSeen() {
+        return lastSeen;
+    }
+    
+    public Boolean getIsOnline() {
+        return isOnline;
+    }
 
     // Сеттеры
     public void setUserId(String userId) {
@@ -62,5 +77,13 @@ public class User {
 
     public void setPriority(int priority) {
         this.priority = priority;
+    }
+    
+    public void setLastSeen(Long lastSeen) {
+        this.lastSeen = lastSeen;
+    }
+    
+    public void setIsOnline(Boolean isOnline) {
+        this.isOnline = isOnline;
     }
 }
