@@ -1179,13 +1179,12 @@ public class ChatActivity extends BaseActivity {
         Message newMsg = new Message(msgId, myUid, receiverId, text, null);
 
         binding.btnSend.setEnabled(false);
-        // Используем toFirestoreMap() вместо JavaBeans-сериализации,
-        // чтобы гарантировать корректную сериализацию и избежать потенциального краша
+        // Используем Java-объект для корректной работы @ServerTimestamp
         db.collection("chats")
                 .document(chatId)
                 .collection("messages")
                 .document(msgId)
-                .set(newMsg.toFirestoreMap())
+                .set(newMsg)
                 .addOnCompleteListener(this, task -> {
                     if (isFinishing() || isDestroyed()) return;
                     binding.btnSend.setEnabled(true);
