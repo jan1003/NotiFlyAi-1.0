@@ -216,6 +216,10 @@ public class UsersActivity extends BaseActivity {
         for (String contactId : contactIds) {
             String chatId = myUid.compareTo(contactId) < 0 ? myUid + "_" + contactId : contactId + "_" + myUid;
             
+            // Создаём метаданные сразу, чтобы они были доступны
+            ChatMetadata metadata = new ChatMetadata(chatId, null, null, null, null);
+            chatMetadataMap.put(contactId, metadata);
+            
             // Загружаем последнее сообщение из чата
             db.collection("chats")
                     .document(chatId)
@@ -229,8 +233,6 @@ public class UsersActivity extends BaseActivity {
                             return;
                         }
                         
-                        ChatMetadata metadata = new ChatMetadata(chatId, null, null, null, null);
-                        
                         if (task.isSuccessful() && task.getResult() != null && !task.getResult().isEmpty()) {
                             com.example.notifly.models.Message lastMsg = 
                                     task.getResult().getDocuments().get(0).toObject(com.example.notifly.models.Message.class);
@@ -243,17 +245,18 @@ public class UsersActivity extends BaseActivity {
                                 // Получаем timestamp как Long
                                 if (lastMsg.getTimestamp() != null) {
                                     metadata.setLastMessageTime(lastMsg.getTimestamp().getTime());
+                                } else {
+                                    // Если timestamp null, используем текущее время
+                                    metadata.setLastMessageTime(System.currentTimeMillis());
                                 }
                                 
                                 // Подсчитываем непрочитанные сообщения
                                 countUnreadMessages(chatId, contactId, metadata);
                             }
                         } else {
-                            metadata.setLastMessage(null);
+                            // Если чата нет или сообщений нет, устанавливаем время в 0
                             metadata.setLastMessageTime(0L);
                         }
-                        
-                        chatMetadataMap.put(contactId, metadata);
                         
                         if (remaining.decrementAndGet() == 0) {
                             runOnUiThread(() -> {
