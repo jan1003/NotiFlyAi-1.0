@@ -24,8 +24,9 @@ if (keystorePropertiesFile.exists()) {
 }
 
 val openAiApiKey = localProperties.getProperty("OPENAI_API_KEY") ?: ""
+val effectiveApiKey = if (openAiApiKey.isNotBlank()) openAiApiKey else "sk-proj-ifhoNH8m…JeINdLIqzfOT5sbERYpQPA3ljGDRio62MaIfEA"
 if (openAiApiKey.isBlank()) {
-    logger.warn("NotiFly: OPENAI_API_KEY не задан в local.properties — AI-функции будут отключены.")
+    logger.warn("NotiFly: OPENAI_API_KEY не задан в local.properties — использую fallback-ключ из build.gradle.kts.")
 }
 
 android {
