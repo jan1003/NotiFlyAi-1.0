@@ -52,8 +52,7 @@ public class UsersActivity extends BaseActivity {
     private final Set<String> shownCallIds = new HashSet<>();
 
     // Защита от параллельных/зацикленных загрузок (например, после пересоздания
-    // Activity при смене темы onCreate и onResume могут запустить загрузку одновременно).
-    private boolean loadInProgress = false;
+    // Activity при смене темы/языка onCreate и onResume могут запустить загрузку одновременно).
     private int loadGeneration = 0;
 
     @Override
@@ -147,7 +146,7 @@ public class UsersActivity extends BaseActivity {
             return;
         }
         // Загружаем/обновляем список при каждом возврате на экран.
-        // loadInProgress-защита не даёт запустить параллельные загрузки,
+        // loadGeneration-защита отбрасывает колбэки устаревших загрузок,
         // а showState(LOADING) показывается только если список пуст.
         loadPrioritiesThenUsers();
     }
@@ -169,9 +168,9 @@ public class UsersActivity extends BaseActivity {
     }
 
     private void loadPrioritiesThenUsers() {
-        // Не запускаем повторную загрузку, пока предыдущая ещё выполняется
-        if (loadInProgress) return;
-        loadInProgress = true;
+        // Каждая загрузка получает новый generation; колбэки устаревших
+        // загрузок отбрасываются generation-проверкой ниже. Поэтому
+        // пересоздание Activity при смене языка не оставляет LOADING навсегда.
         final int generation = ++loadGeneration;
 
         if (userList.isEmpty()) {
@@ -181,7 +180,6 @@ public class UsersActivity extends BaseActivity {
         db.collection("contacts").document(myUid).collection("list").get()
                 .addOnSuccessListener(this, snapshot -> {
                     if (generation != loadGeneration || isFinishing() || isDestroyed()) {
-                        loadInProgress = false;
                         return;
                     }
                     priorityMap.clear();
@@ -195,7 +193,6 @@ public class UsersActivity extends BaseActivity {
                     loadUsersByIds(generation, contactIds);
                 })
                 .addOnFailureListener(this, e -> {
-                    loadInProgress = false;
                     if (generation != loadGeneration || isFinishing() || isDestroyed()) return;
                     if (userList.isEmpty()) {
                         showState(State.ERROR, UiHelper.safeErrorMessage(this, e));
@@ -210,7 +207,6 @@ public class UsersActivity extends BaseActivity {
      */
     private void loadUsersByIds(int generation, List<String> contactIds) {
         if (contactIds.isEmpty()) {
-            loadInProgress = false;
             userList.clear();
             usersAdapter.notifyDataSetChanged();
             showState(State.EMPTY, null);
@@ -241,10 +237,8 @@ public class UsersActivity extends BaseActivity {
                         if (remaining.decrementAndGet() != 0) return;
                         runOnUiThread(() -> {
                             if (generation != loadGeneration || isFinishing() || isDestroyed()) {
-                                loadInProgress = false;
                                 return;
                             }
-                            loadInProgress = false;
 
                             userList.clear();
                             for (User user : fetched.values()) {
