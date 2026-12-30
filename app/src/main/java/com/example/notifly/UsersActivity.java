@@ -81,7 +81,8 @@ public class UsersActivity extends BaseActivity {
         binding.btnRetryUsers.setOnClickListener(v -> loadPrioritiesThenUsers());
 
         setupUsersAdapter();
-        loadPrioritiesThenUsers();
+        // Загрузку списка запускаем только в onResume, чтобы избежать
+        // параллельных загрузок при пересоздании Activity (onCreate + onResume).
         listenIncomingCalls();
     }
 
@@ -220,7 +221,13 @@ public class UsersActivity extends BaseActivity {
 
         for (String contactId : contactIds) {
             db.collection("users").document(contactId).get()
-                    .addOnCompleteListener(task -> {
+                    .addOnCompleteListener(this, task -> {
+                        if (generation != loadGeneration || isFinishing() || isDestroyed()) {
+                            // Generation устарел или активность уничтожена —
+                            // просто уменьшаем счётчик, UI обновит более свежая загрузка.
+                            remaining.decrementAndGet();
+                            return;
+                        }
                         if (task.isSuccessful() && task.getResult() != null) {
                             DocumentSnapshot doc = task.getResult();
                             User user = doc.toObject(User.class);

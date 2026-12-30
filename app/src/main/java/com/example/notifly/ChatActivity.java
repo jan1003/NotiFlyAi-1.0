@@ -1138,7 +1138,9 @@ public class ChatActivity extends BaseActivity {
                             isInitialSnapshot = false;
                         } else if (isNewMessage) {
                             lastProcessedMessageId = lastId;
-                            if (Message.TYPE_TEXT.equals(lastMsg.getEffectiveType())) {
+                            // AI-анализ запускаем только для ВХОДЯЩИХ сообщений (не своих)
+                            if (Message.TYPE_TEXT.equals(lastMsg.getEffectiveType())
+                                    && !myUid.equals(lastMsg.getSenderId())) {
                                 sendToAI();
                             }
                         }
@@ -1177,11 +1179,13 @@ public class ChatActivity extends BaseActivity {
         Message newMsg = new Message(msgId, myUid, receiverId, text, null);
 
         binding.btnSend.setEnabled(false);
+        // Используем toFirestoreMap() вместо JavaBeans-сериализации,
+        // чтобы гарантировать корректную сериализацию и избежать потенциального краша
         db.collection("chats")
                 .document(chatId)
                 .collection("messages")
                 .document(msgId)
-                .set(newMsg)
+                .set(newMsg.toFirestoreMap())
                 .addOnCompleteListener(this, task -> {
                     if (isFinishing() || isDestroyed()) return;
                     binding.btnSend.setEnabled(true);
@@ -1271,8 +1275,11 @@ public class ChatActivity extends BaseActivity {
             @Override
             public void onSuccess(String expanded) {
                 runOnUiThread(() -> {
+                    // Всегда закрываем диалог загрузки, даже если активность уничтожена
+                    if (loadingDialog.isShowing()) {
+                        loadingDialog.dismiss();
+                    }
                     if (isFinishing() || isDestroyed()) return;
-                    loadingDialog.dismiss();
                     new MaterialAlertDialogBuilder(ChatActivity.this)
                             .setTitle(R.string.chat_ai_preview_title)
                             .setMessage(expanded)
@@ -1290,8 +1297,11 @@ public class ChatActivity extends BaseActivity {
             @Override
             public void onError(String errorMessage) {
                 runOnUiThread(() -> {
+                    // Всегда закрываем диалог загрузки, даже если активность уничтожена
+                    if (loadingDialog.isShowing()) {
+                        loadingDialog.dismiss();
+                    }
                     if (isFinishing() || isDestroyed()) return;
-                    loadingDialog.dismiss();
                     toast(getString(R.string.chat_ai_error));
                 });
             }
