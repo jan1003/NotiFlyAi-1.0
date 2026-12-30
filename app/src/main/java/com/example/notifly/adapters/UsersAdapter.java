@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -78,8 +79,10 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
                     : context.getString(R.string.default_user_name);
             String email = user.getEmail() != null ? user.getEmail() : "";
 
+            // Всегда показываем имя пользователя
             binding.tvUserName.setText(displayName);
-            binding.tvUserEmail.setText(email);
+            binding.tvUserName.setTextColor(UiHelper.themeColor(context, 0)); // Стандартный цвет
+            binding.tvUserName.setTypeface(binding.tvUserName.getTypeface(), android.graphics.Typeface.NORMAL);
 
             binding.tvPriority.setText(context.getString(R.string.users_priority_short, priority));
             binding.tvPriority.setTextColor(UiHelper.getPriorityFgColor(context, priority));
@@ -93,19 +96,23 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
                 if (metadata.getLastMessageTime() != null && metadata.getLastMessageTime() > 0) {
                     String timeText = formatMessageTime(context, metadata.getLastMessageTime());
                     binding.tvUserEmail.setText(timeText);
+                } else {
+                    binding.tvUserEmail.setText(email);
                 }
                 
-                // Показываем количество непрочитанных сообщений
-                if (metadata.isHasUnread()) {
-                    binding.tvUserName.setTextColor(UiHelper.themeColor(context, android.graphics.Color.parseColor("#FF0000")));
+                // Показываем бейдж с количеством непрочитанных сообщений
+                if (metadata.isHasUnread() && metadata.getUnreadCount() > 0) {
+                    binding.tvUnreadBadge.setVisibility(View.VISIBLE);
+                    binding.tvUnreadBadge.setText(String.valueOf(metadata.getUnreadCount()));
+                    // Делаем имя жирным для непрочитанных
                     binding.tvUserName.setTypeface(binding.tvUserName.getTypeface(), android.graphics.Typeface.BOLD);
                 } else {
-                    binding.tvUserName.setTextColor(UiHelper.themeColor(context, 0)); // Стандартный цвет
-                    binding.tvUserName.setTypeface(binding.tvUserName.getTypeface(), android.graphics.Typeface.NORMAL);
+                    binding.tvUnreadBadge.setVisibility(View.GONE);
                 }
             } else {
                 // Если нет метаданных, показываем email
                 binding.tvUserEmail.setText(email);
+                binding.tvUnreadBadge.setVisibility(View.GONE);
             }
 
             if (user.getAvatarUrl() != null && !user.getAvatarUrl().isEmpty()) {
